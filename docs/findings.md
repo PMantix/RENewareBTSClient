@@ -264,4 +264,11 @@ Citations are relative to `vendor/decompiled/` unless a full path is given.
   also writes the test's XML info to MySQL (MySql.UpdateXmlInfo) and sets up auto-backup.
   We do neither (MySQL is read-only for us); effect on the GUI's view of that test to be
   checked on the first live start.
+- F-START-7 Inferred (XmlStep.LoadHeadInfo, XmlStep.cs:970; CmdStart83.cs:51;
+  CmdStart76.SetBarcodeCmd; Unit.GetScale ug = 1e-8): Head_Info `SCQ_F` (battery mass,
+  base units; fallback `SCQ` in ug) becomes Step.BatteryMass. It touches no step record:
+  the GUI sends it only as a double, in ug when RateType <= 105, in ProtocStart83 field 7
+  and ProtocBarcode field 11 (absent when there is no mass). Ported in
+  `btsmon/start.py:battery_mass`. Not yet seen on the wire; the server's StartInfo log
+  ("battery mass", F-START-4) is where a first start with SCQ can be checked.
 

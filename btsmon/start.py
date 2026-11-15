@@ -112,9 +112,22 @@ def pkt_map(dev_type: int, dev_id: int, unit: int, guid: bytes, maps: list[tuple
     return frame_ex(CMD_MAP, body, dev_id, unit)
 
 
+def battery_mass(info: dict) -> float | None:
+    """Step.BatteryMass as CmdStart83 / CmdStart76.SetBarcodeCmd send it: in ug
+    (base / 1e-8, SystemUnit.ToDisplayValue) when RateType <= MultCapRateModeF (105),
+    else the raw value. None when the step file has no SCQ/SCQ_F."""
+    bm = info.get("battery_mass")
+    if bm is None:
+        return None
+    rate_type = int(info.get("rate_type") or 0)
+    return float(bm) / 1e-08 if rate_type <= 105 else float(bm)
+
+
 def proto_barcode(dev_type: int, dev_id: int, guid: bytes, step_name: str, batch_no: str,
-                  test_name: str, barcodes: list[dict], is_cycle_start: int = 0) -> bytes:
-    """CmdStart76.SetBarcodeCmd -> ProtocBarcode (UnitID and BatteryMass not set)."""
+                  test_name: str, barcodes: list[dict], is_cycle_start: int = 0,
+                  battery_mass: float | None = None) -> bytes:
+    """CmdStart76.SetBarcodeCmd -> ProtocBarcode (UnitID not set; field 11 BatteryMass
+    only when the step file has one)."""
     b = pb_int(1, dev_type) + pb_int(2, dev_id) + pb_bytes(4, guid) + pb_int(5, 0)
     b += pb_str(6, step_name) + pb_str(7, batch_no) + pb_str(8, test_name)
     for bc in barcodes:
@@ -122,7 +135,10 @@ def proto_barcode(dev_type: int, dev_id: int, guid: bytes, step_name: str, batch
         sub += pb_bytes(4, _utf8_limit(bc.get("remark", "").strip("\0"), 100))
         sub += pb_str(5, bc.get("creator", "").strip("\0"))
         b += pb_bytes(9, sub)
-    return b + pb_int(10, is_cycle_start)
+    b += pb_int(10, is_cycle_start)
+    if battery_mass is not None:
+        b += pb_double(11, battery_mass)
+    return b
 
 
 def pkts_barcode(dev_type: int, dev_id: int, proto: bytes) -> list[bytes]:
@@ -384,8 +400,10 @@ def build_plan(step_file: str, ch: dict, device: dict, sysset: dict, sysglobal: 
     step_name = os.path.basename(step_file)
 
     stages = [Stage("map", CMD_MAP, pkt_map(dev_type, dev_id, unit, guid, [(unit, chl, 0, cmap.get("real_chl") or 0)]))]
+    mass = battery_mass(info)
     bproto = proto_barcode(dev_type, dev_id, guid, step_name, sn, "",
-                           [{"unit": unit, "chl": chl, "barcode": "", "remark": "", "creator": ""}])
+                           [{"unit": unit, "chl": chl, "barcode": "", "remark": "", "creator": ""}],
+                           battery_mass=mass)
     stages += [Stage("barcode", CMD_BARCODE, p) for p in pkts_barcode(dev_type, dev_id, bproto)]
     stages.append(Stage("remark", CMD_REMARK, pkt_remark(dev_type, dev_id, unit, guid, mask, remark, [(unit, chl, "")])))
     stages += [Stage("step", CMD_STEP, p)
@@ -397,7 +415,8 @@ def build_plan(step_file: str, ch: dict, device: dict, sysset: dict, sysglobal: 
     if delay or curr0 or cap_ret:                       # Step.MergeSysSetStepGlobalPrt -> Count() > 0
         stages.append(Stage("step_global", CMD_STEP_GLOBAL, pkt_step_global(dev_type, dev_id, unit, guid, mask, sg)))
     stages.append(Stage("global_prt", CMD_GLOBAL_PRT, pkt_global_prt(dev_type, dev_id, global_prt_buf(sysglobal, zwj))))
-    stages.append(Stage("start", CMD_START, pkt_start(dev_type, dev_id, unit, guid, mask, 1, creator, sn, remark, sn)))
+    stages.append(Stage("start", CMD_START, pkt_start(dev_type, dev_id, unit, guid, mask, 1, creator, sn, remark, sn,
+                                                      mass or 0.0)))
     return StartPlan(f"{dev_id}-{unit}-{chl}", dev_type, dev_id, unit, chl, guid, stages, records,
                      {"step_file": step_file, "sn": sn, "creator": creator, "remark": remark,
                       "steps": len(records), "step_bytes": sum(len(S.encode_record(r)) for r in records)})

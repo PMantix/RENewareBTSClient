@@ -263,3 +263,27 @@ def test_start_expectations(ctl_env):
         ctl.prepare_start("62-1-1", str(xml), C.Expect("idle", 2.5, 4.3))     # "a cell was just loaded"
     with pytest.raises(C.ControlRefused, match="idle"):
         ctl.prepare_start("62-1-1", str(xml), C.Expect("running", 0.3, 0.6))
+
+
+def test_scq_battery_mass_goes_into_barcode_and_start(tmp_path):
+    """SCQ_F (base, here 1 g) is sent in ug in both packets (CmdStart76/83, RateType 105)."""
+    src = open(os.path.join(DATA, "test_rest.xml"), encoding="utf-8").read()
+    assert "<Head_Info>" in src
+    p = tmp_path / "scq.xml"
+    p.write_text(src.replace("<Head_Info>", '<Head_Info><SCQ Value="1000000" />'
+                             '<SCQ_F Value="0.01" />', 1), encoding="utf-8")
+    pl = T.build_plan(str(p), CH, DEV62, SYSSET, SYSGLOBAL, NOW, GUID)
+    bc = pl.stages[1].packet
+    n = struct.unpack_from("<I", bc, 21)[0]
+    f = {k: v for k, _, v in P.pb_fields(bc[25:25 + n])}
+    assert struct.unpack("<d", f[11])[0] == 0.01 / 1e-08
+    st = _proto(pl.stages[-1].packet)
+    assert struct.unpack("<d", st[7][0])[0] == 0.01 / 1e-08
+    # steps are unchanged by SCQ
+    assert [S.encode_record(r) for r in pl.records] == [S.encode_record(r) for r in plan().records]
+
+
+def test_no_scq_sends_no_barcode_mass():
+    bc = plan().stages[1].packet
+    n = struct.unpack_from("<I", bc, 21)[0]
+    assert 11 not in {k for k, _, _ in P.pb_fields(bc[25:25 + n])}

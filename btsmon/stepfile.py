@@ -135,8 +135,19 @@ def load(path: str) -> tuple[list[StepRecord], dict]:
             info[el.tag] = _val(el)
         elif el.tag == "Remark":
             info["remark"] = el.get("Value", "")      # goes into the remark/start packets
+        elif el.tag in ("SCQ", "SCQ_F"):
+            # Battery mass (XmlStep.LoadHeadInfo, XmlStep.cs:970): SCQ_F is the base value,
+            # SCQ the same in ug. Not part of any step; only the barcode/start packets
+            # carry it (CmdStart76.SetBarcodeCmd, CmdStart83), see start.battery_mass().
+            if _val(el) is not None:
+                info[el.tag] = _val(el)
         else:
             raise UnsupportedStepFile(f"Head_Info/{el.tag} not supported")
+    # XmlStep.LoadHeadInfo: SCQ_F wins; else SCQ (ug) -> base (ToBaseValueStr, ug scale 1e-8)
+    if info.get("SCQ_F") is not None:
+        info["battery_mass"] = info["SCQ_F"]
+    elif info.get("SCQ") is not None:
+        info["battery_mass"] = repr(float(info["SCQ"]) * 1e-8)
 
     whole: dict = {}
     for child in cfg:
