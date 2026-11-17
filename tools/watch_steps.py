@@ -7,6 +7,8 @@ for any terminal state (finished / stopped / protect / cleared / unknown) or rea
     python tools/watch_steps.py 35-4-1 35-4-2 ... [--poll 60]
 """
 import argparse
+import json
+import os
 import sys
 import time
 from datetime import datetime
@@ -36,11 +38,18 @@ def main(argv=None) -> int:
     ap.add_argument("--poll", type=float, default=60)
     ap.add_argument("--no-initial", action="store_true",
                     help="do not print the first scan (re-arming); later changes, errors and terminal states still print")
+    ap.add_argument("--state", help="JSON file with the last seen state per channel; compared on start "
+                                    "(so a change while the watcher was down is still reported) and updated on change")
     a = ap.parse_args(argv)
     poll = max(a.poll, monitor.MIN_POLL_S)
     want = set(a.channels)
     last: dict = {}
-    first = a.no_initial
+    if a.state and os.path.exists(a.state):
+        try:
+            last = {k: tuple(v) if isinstance(v, list) else v for k, v in json.load(open(a.state)).items()}
+        except (OSError, ValueError):
+            last = {}
+    first = a.no_initial and not last
     while True:
         try:
             newest = {}
@@ -60,6 +69,11 @@ def main(argv=None) -> int:
                         print(line(s, last.get(ch) if isinstance(last.get(ch), tuple) else None), flush=True)
                     last[ch] = k
             first = False
+            if a.state:
+                try:
+                    json.dump(last, open(a.state, "w"))
+                except OSError as e:
+                    print(f"{datetime.now():%H:%M:%S} cannot save state: {e}", flush=True)
         except Exception as e:                       # keep watching; report the failure
             print(f"{datetime.now():%H:%M:%S} watcher error {type(e).__name__}: {e}", flush=True)
         time.sleep(poll)
