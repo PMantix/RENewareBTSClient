@@ -77,3 +77,14 @@ the channel mask, not the number (identical for channel 1, so 62-1-1 cannot tell
 apart); (b) reply layouts for map/barcode; (c) whether skipping the GUI's MySQL XML-info
 update after start (F-START-6) changes how the GUI shows the test.
 First start OK (test 142, reports/2026-11-14-first-start.md): (b) answered; (a), (c) open.
+
+## Q7 (2026-11-17): first start with conditions (btsmon/conditions.py)
+Step records with condition slots are verified against the server log (F-COND-1) and the
+GUID-file order against the GUI log (F-COND-2), but the GuidFile packet bytes (F-COND-3)
+have never been seen on the wire. Before using it on a cell: one start on the free 62-1-1
+(no cell / dummy) with a short schedule that has an IF/GOTO, a GOTO next, a SET UserN, and
+a step with 6 conditions, with the user's go-ahead (CLAUDE.md rules 8/9). Check: every
+0x80C1 reply is result 0; the server's StartInfo rows match; the channel takes the GOTO when
+the expression becomes true (e.g. `Voltage - <OCV> < 0` on a rest step with the condition
+set just above the measured voltage); then pause + clear.
+Optional: a RawCap capture of a GUI start of the same file for a byte comparison.

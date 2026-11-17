@@ -31,6 +31,12 @@ for a in BTSAPI BTS BTSLib Common Proto Network NetworkBase Interface Communicat
     && echo "ok   $a" || echo "FAIL $a (see vendor/decompiled/$a.err)"
 done
 
+# Expression compiler host for starts with conditions (btsmon/conditions.py): our x64 exe
+# calling a copy of Neware's CaiLang.dll, which logs into <exe dir>/LogData.
+mkdir -p "$V/cailang/LogData"
+cp "$C/CaiLang.dll" "$V/cailang/"
+MSYS_NO_PATHCONV=1 /c/Windows/Microsoft.NET/Framework64/v4.0.30319/csc.exe -nologo -platform:x64   "-out:$(cygpath -w "$V/cailang/CaiLangHost.exe")" "$(cygpath -w "$R/tools/cailang/CaiLangHost.cs")"   && echo "ok   cailang host -> vendor/cailang"
+
 # Recover .proto schemas from descriptors embedded in the decompiled Proto sources
 mkdir -p "$V/protos"
 python -I "$R/tools/dump_protos.py" "$V/decompiled/Proto" "$V/protos" && echo "ok   protos -> vendor/protos"

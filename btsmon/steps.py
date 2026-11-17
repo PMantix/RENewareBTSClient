@@ -128,6 +128,7 @@ class StepRecord:
     step_index: int = 0      # GUI step number (num2 in EncodeBts80)
     step_id: int = 0         # sequential record id
     extra_maps: int = 0      # trailing all-zero maps kept beyond the minimum (see encode_maps)
+    conditions: list = field(default_factory=list)   # conditions.Condition, slots filled by conditions.attach
 
     @property
     def type_name(self) -> str:

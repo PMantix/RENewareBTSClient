@@ -1,9 +1,10 @@
 """Reader for BTS Client step files (.xml, "Step File" version >= 17) -> StepRecords.
 
 Port of the subset of Common.XmlStep (load) + Step.MergeWholePrt + Step.EncodeBts80 that
-plain schedules use: CC/CV/CCCV charge and discharge, rest, cycle, end, with main
+this PC's schedules use: CC/CV/CCCV charge and discharge, rest, cycle, end, with main
 limits, per-step and whole-test protection/record settings. Anything else in the file
-(conditions, aux, DBC, pulse, sim, ...) raises UnsupportedStepFile instead of being
+(aux, DBC, pulse, sim, conditions other than the expression/SET subset in
+btsmon.conditions, ...) raises UnsupportedStepFile instead of being
 dropped silently, so a schedule is either encoded completely or not at all.
 
 Values are taken as written (version >= 17 files store BTS base units: ms, 0.1 mV, mA,
@@ -13,6 +14,7 @@ from __future__ import annotations
 
 import xml.etree.ElementTree as ET
 
+from . import conditions as C
 from .steps import FIELDS, STEP_TYPE, StepRecord
 
 _FIELD_NAMES = {f.name for f in FIELDS}
@@ -90,13 +92,42 @@ def _read_rec(node: ET.Element, where: str) -> dict:
     return out
 
 
-def _read_limit(node: ET.Element, where: str) -> dict:
+def _read_conditions(other: ET.Element, where: str) -> list:
+    """XmlStep.LoadCnd: Cnd1..CndN by name, N = CndCount."""
+    n = int(other.get("CndCount", "0") or 0)
+    names = {f"Cnd{i}" for i in range(1, n + 1)}
+    stray = [el.tag for el in other if el.tag.startswith("Cnd") and el.tag not in names]
+    if stray:
+        raise UnsupportedStepFile(f"{where}: {stray} beyond CndCount={n}")
+    out = []
+    for i in range(1, n + 1):
+        el = other.find(f"Cnd{i}")
+        if el is None:
+            continue
+        try:
+            out.append(C.from_xml(el, f"{where}/Cnd{i}"))
+        except C.UnsupportedCondition as e:
+            raise UnsupportedStepFile(str(e))
+    return out
+
+
+def _read_limit(node: ET.Element, where: str, conds: list | None = None) -> dict:
     out: dict = {}
     for grp in node:
         table = {"Main": _LIMIT_MAIN, "Other": _LIMIT_OTHER}.get(grp.tag)
         if table is None:
             raise UnsupportedStepFile(f"{where}/Limit/{grp.tag} not supported")
+        if grp.tag == "Other":
+            if set(grp.attrib) - {"CndCount"}:
+                raise UnsupportedStepFile(f"{where}/Limit/Other attributes {sorted(grp.attrib)} not supported")
+            found = _read_conditions(grp, where)
+            if found and conds is None:
+                raise UnsupportedStepFile(f"{where}: conditions not allowed here")
+            if found:
+                conds.extend(found)
         for el in grp:
+            if grp.tag == "Other" and el.tag.startswith("Cnd"):
+                continue
             if el.tag not in table:
                 raise UnsupportedStepFile(f"{where}/Limit/{grp.tag}/{el.tag} not supported")
             if _val(el) is not None:
@@ -181,9 +212,10 @@ def load(path: str) -> tuple[list[StepRecord], dict]:
         if typ not in STEP_TYPE.values() or typ in (STEP_TYPE["ctrl"], 23):
             raise UnsupportedStepFile(f"{where}: step type {typ} not supported")
         fields: dict = {}
+        conds: list = []
         for part in st:
             if part.tag == "Limit":
-                fields.update(_read_limit(part, where))
+                fields.update(_read_limit(part, where, conds))
             elif part.tag == "Protect":
                 fields.update(_read_prt(part, where))
             elif part.tag == "Record":
@@ -211,7 +243,7 @@ def load(path: str) -> tuple[list[StepRecord], dict]:
         if unknown:
             raise UnsupportedStepFile(f"{where}: fields {sorted(unknown)} not supported")
         fields = {k: (v if k == "remark" else _num(k, v)) for k, v in fields.items()}
-        records.append(StepRecord(typ, fields, step_index=step_index, step_id=n))
+        records.append(StepRecord(typ, fields, step_index=step_index, step_id=n, conditions=conds))
         if typ != STEP_TYPE["ctrl"] and typ < 31:
             step_index += 1
     return records, info

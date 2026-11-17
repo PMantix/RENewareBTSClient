@@ -290,11 +290,21 @@ carry this mask, Barcode.ChlID and RemarkChl.chlInfo.ChlID carry the channel num
 | 3 | Remark 0x00C6 | `u32 n, ProtocRemark{1,2,3,4 StartChlInfo,5 Remark(ANSI),6 Guid,7 RemarkChl{1 chlInfo,2 Remark}}` | 0x80C6 PacketProto |
 | 4 | Step 0x00D1 (1+ chunks) | ProtocSetStep82, see above | 0x80D1 per chunk |
 | 5 | StepGlobal 0x00F0 (if Device Ver16 and a setting is set) | `ProtocSetStepGlobal{..., 5 StepBuf = u32 maps + data + CRC-32, 6 Guid}` | 0x80F0 |
+| 5b | GuidFile 0x00C1 (PacketSendZwjFile, 3 packets per file; only with conditions) | `devType u8, guid[16], fileType u8, cmdType u8 (1 Data / 2 End), u32 n, u32 index, data`: (Data,1, 200-byte head `01 fileType 01 unit u32 mask` zero-padded) (Data,2, file) (End,2, CRC-32 of file) | 0x80C1: result @13, devType, cmdType |
 | 6 | GlobalPrt 0x00D7 (unit byte 0) | `ProtocSetGrobalProtect82{1,2,4 DataBuf = u32 map + values + CRC-32}` | 0x80D7 |
 | 7 | Start 0x00EB | ProtocStart83 | 0x80EB, test ids in field 5 |
 | 8 | Confirm 0x00E3 | ProtocStartConfirm with the test ids from 7 | 0x80E3 |
 
 CRC-32 = standard (zlib) CRC over the little-endian maps and the data (`Common/common/Crc32.cs`).
+
+**Conditions (stage 5b, `btsmon/conditions.py`, F-COND-1..4).** Each step condition is a 33-byte slot in the step
+record (map4 bits 2-6, `ConditionStep.EncodeF`): expression (type 22) = `22, guid[16], func u16, arrType u16,
+arrCount u8, cmp u8, jump u16 (nextStep -> stepIndex+1), f64 value`; SET (type 23, GLobleType 2) = `23, userVar u32,
+2, guid[16], func i16`, zero-padded. A fresh GUID per condition per start. A step with more than 5 conditions gets one
+conditionFile slot (type 24, cmp 4) instead, and all its slots go in a CndFileEx (fileType 2). Then, per expression /
+SET condition in step order: CndFileBuild (fileType 1, `CaiLang.dll CompressCaiLang(expr)`) and ftCndFile (fileType 200,
+`st_Expression_HeadInfo` 692 bytes {u16 1, char[8] yyyyMMdd, {u32 begin,len} name, {u32 begin,len} expr, 666 x 0} +
+name + expr, ANSI). Order: all CndFileEx (CmdStart80.SetCndFile), then Build/Text pairs (SetExpressionFile).
 Reply frames: `FE, result u8 @13, cmdEx u16 @14`, PacketProto replies then `u32 n @16, proto @20` (Result = field 4).
 
 **Step file → model:** the GUI loads the `.xml` step file (format: `vendor/config/DefaultStep.xml`, `<root><config type="Step File" version="18" … Guid=…><Head_Info>…<Step_Info Num=N><StepK Step_ID Step_Type>…`)

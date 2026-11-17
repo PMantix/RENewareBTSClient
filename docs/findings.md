@@ -272,3 +272,30 @@ Citations are relative to `vendor/decompiled/` unless a full path is given.
   `btsmon/start.py:battery_mass`. Not yet seen on the wire; the server's StartInfo log
   ("battery mass", F-START-4) is where a first start with SCQ can be checked.
 
+## Conditions in step files (2026-11-17)
+
+- F-COND-1 Observed (StartInfo20261117.log, GUI starts of SwitchingCell_Lot2Ladder_k-1..8 on
+  35-4-1..8, tests 673-682): all 1416 step rows (177 x 8) are reproduced byte for byte by
+  `stepfile.load` + `gui_defaults.apply` + `conditions.attach`, with the condition GUIDs
+  masked (they are fresh per start). Condition slots: map4 bits 2-6, 33 bytes,
+  `ConditionStep.EncodeF` (ConditionStep.cs:2021); expression type 22, SET type 23 with
+  GLobleType 2; `Jump_Line` 65526 (nextStep) is sent as step index + 1, 0 = no jump. A step
+  with > 5 conditions (step 125 here, 6) carries one conditionFile slot (type 24, cmp 4,
+  StepItem.EncodeConditionF StepItem.cs:3460). Fixtures: tests/data/ladder_k1.xml,
+  tests/data/startinfo_ladder_k1.json.
+- F-COND-2 Observed (BTSClient80/LogData/BTSClient20261117.log, UTF-16): after StepGlobal the
+  GUI sends 423 GUID files per ladder start in 1269 packets (Data 1, Data 2, End 2 each):
+  first the CndFileEx, whose GUID equals the conditionFile slot's GUID logged by the server,
+  then a CndFileBuild + ftCndFile pair per expression/SET condition in slot order (205 inline
+  + 6 in the Ex file = 211). Same order as CmdStart80.SetCndFile / SetExpressionFile.
+- F-COND-3 Inferred (PacketSendZwjFile.cs, CmdStart80.SetSingleGuidFile, CmdStart82.
+  SetGuidFileHead, ExpressionStepFile.cs): packet and file layouts, see
+  docs/protocol-clientserver.md 3.4 stage 5b. The file bytes themselves are not logged by
+  the GUI or the server (the new per-test `_es.ndc` file is runtime state, not expressions),
+  so they are unverified until a wire capture or a first start of ours.
+- F-COND-4 Observed (local, 2026-11-17): Neware's CaiLang.dll (x64, exports CaiLang_Init/
+  CompressCaiLang/ExecuteCaiLang/CaiLang_Exit) compiles expressions deterministically when
+  hosted by our own x64 exe (tools/cailang/CaiLangHost.cs, built into vendor/cailang/ with a
+  copy of the DLL). It writes its log to `<host exe dir>\LogData` and throws an SEH
+  exception when that is not writable (e.g. hosted by PowerShell in System32), which is why
+  the host and the DLL copy live in vendor/ and never in the Neware install.

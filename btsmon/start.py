@@ -10,9 +10,11 @@ be sent to the real BtsServer until the user approves a first start on a free ch
 
 Stages for one channel (each sent after the previous stage's reply, result 0):
   Map 0x0076 -> Barcode 0x00D6 -> Remark 0x00C6 -> Step 0x00D1 (1+ chunks)
-  -> StepGlobal 0x00F0 -> GlobalPrt 0x00D7 -> Start 0x00EB -> StartConfirm 0x00E3
-(Aux is skipped by CmdStart83; DBC/Smbus/GuidFile/SimFile/Paral/... are empty for the
-schedules we support.)
+  -> StepGlobal 0x00F0 -> GuidFile 0x00C1 (3 packets per file, only with conditions)
+  -> GlobalPrt 0x00D7 -> Start 0x00EB -> StartConfirm 0x00E3
+(Aux is skipped by CmdStart83; DBC/Smbus/SimFile/Paral/... are empty for the schedules
+we support. GuidFile: CndFileEx for steps with > 5 conditions, then CndFileBuild +
+ftCndFile per expression/SET condition, see btsmon/conditions.py, F-COND-*.)
 """
 from __future__ import annotations
 
@@ -23,6 +25,7 @@ import zlib
 from dataclasses import dataclass, field
 from datetime import datetime
 
+from . import conditions as C
 from . import protocol as P
 from . import steps as S
 
@@ -36,6 +39,7 @@ CMD_STEP_GLOBAL = 0x00F0    # ProtocSetStepGlobal
 CMD_GLOBAL_PRT = 0x00D7     # ProtocSetGrobalProtect82
 CMD_START = 0x00EB          # ProtocStart83
 CMD_CONFIRM = 0x00E3        # ProtocStartConfirm
+CMD_GUID_FILE = C.CMD_ZWJ_FILE   # 0x00C1 PacketSendZwjFile (condition GUID files), legacy reply
 START_COMMANDS = {CMD_MAP, CMD_BARCODE, CMD_REMARK, CMD_STEP, CMD_STEP_GLOBAL,
                   CMD_GLOBAL_PRT, CMD_START, CMD_CONFIRM}
 
@@ -356,11 +360,23 @@ def describe(records: list[S.StepRecord]) -> list[str]:
         if isinstance(rem, str) and rem:
             line += f"  ({rem})"
         out.append(line)
+        out += [f"    {c.describe()}" for c in r.conditions]
+    return out
+
+
+def pkts_guid_files(dev_type: int, dev_id: int, unit: int, mask: int, files: list) -> list[Stage]:
+    """CmdStart80.SetSingleGuidFile for each file, as legacy PacketSendEx frames."""
+    out = []
+    for f in files:
+        for ct, idx, data in C.guid_file_bodies(f.file_type, f.guid, f.value, unit, mask):
+            body = C.zwj_file_body(dev_type, f.guid, f.file_type, ct, idx, data)
+            out.append(Stage("guid_file", CMD_GUID_FILE, frame_ex(CMD_GUID_FILE, body, dev_id, unit)))
     return out
 
 
 def build_plan(step_file: str, ch: dict, device: dict, sysset: dict, sysglobal: dict,
-               now: datetime | None = None, guid: bytes | None = None) -> StartPlan:
+               now: datetime | None = None, guid: bytes | None = None,
+               new_cnd_guid=None, compiled: dict | None = None) -> StartPlan:
     """Everything the GUI would send for a single-channel start of `step_file` on channel
     ch = {"dev_type", "dev_id", "unit", "chl"}, given the device info from the live feed
     (chl_ranges, chl_map, zwj_func) and the GUI settings (SysConfigParam [sysSet],
@@ -398,6 +414,7 @@ def build_plan(step_file: str, ch: dict, device: dict, sysset: dict, sysglobal: 
     mask = 1 << (chl - 1)                                # Client.GetStartChl
     creator, remark = info.get("creator", ""), info.get("remark", "")
     step_name = os.path.basename(step_file)
+    cplan = C.attach(records, new_cnd_guid, compiled, now.date())   # fills condition slots first
 
     stages = [Stage("map", CMD_MAP, pkt_map(dev_type, dev_id, unit, guid, [(unit, chl, 0, cmap.get("real_chl") or 0)]))]
     mass = battery_mass(info)
@@ -414,12 +431,14 @@ def build_plan(step_file: str, ch: dict, device: dict, sysset: dict, sysglobal: 
     sg = step_global_buf(delay or None, None, curr0)
     if delay or curr0 or cap_ret:                       # Step.MergeSysSetStepGlobalPrt -> Count() > 0
         stages.append(Stage("step_global", CMD_STEP_GLOBAL, pkt_step_global(dev_type, dev_id, unit, guid, mask, sg)))
+    stages += pkts_guid_files(dev_type, dev_id, unit, mask, cplan.files)
     stages.append(Stage("global_prt", CMD_GLOBAL_PRT, pkt_global_prt(dev_type, dev_id, global_prt_buf(sysglobal, zwj))))
     stages.append(Stage("start", CMD_START, pkt_start(dev_type, dev_id, unit, guid, mask, 1, creator, sn, remark, sn,
                                                       mass or 0.0)))
     return StartPlan(f"{dev_id}-{unit}-{chl}", dev_type, dev_id, unit, chl, guid, stages, records,
                      {"step_file": step_file, "sn": sn, "creator": creator, "remark": remark,
-                      "steps": len(records), "step_bytes": sum(len(S.encode_record(r)) for r in records)})
+                      "steps": len(records), "step_bytes": sum(len(S.encode_record(r)) for r in records),
+                      "conditions": cplan.count, "guid_files": len(cplan.files)})
 
 
 def load_sysglobal(path: str | None = None) -> dict:

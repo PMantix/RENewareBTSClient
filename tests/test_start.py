@@ -117,6 +117,8 @@ def _reply(cmd_ex, result=0, tests=(), guid=GUID):
     elif req == T.CMD_BARCODE:
         pr = T.pb_int(1, 25) + T.pb_int(2, 62) + T.pb_int(4, result) + T.pb_bytes(5, GUID)
         body = bytes([25, 0]) + struct.pack("<II", 0, len(pr)) + pr
+    elif req == T.CMD_GUID_FILE:              # PacketSendZwjFileResp: devType | cmdType
+        body = bytes([25, 1])
     elif req == 0x000A:
         body = bytes([25]) + struct.pack("<Q", 1)
     else:

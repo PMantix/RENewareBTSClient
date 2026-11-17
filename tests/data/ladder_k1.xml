@@ -1,0 +1,2182 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+  <config type="Step File" version="18" client_version="BTS Client 8.0.1.492(2025.01.23)(R3)" date="20261013080149" Guid="71708be4-e267-51de-8c4f-e0e6271933a2">
+    <Head_Info>
+      <Operate Value="66" />
+      <Scale Value="1" />
+      <Start_Step Value="1" Hide_Ctrl_Step="0" />
+      <Remark Value="Lot2 ladder k-1 4-1 C=271.2mAh: B.4+0.5-3C, k=0.82, RHigh 2, 2/2.5/3C skip, 0.1s rec" />
+      <RateType Value="103" />
+    </Head_Info>
+    <Whole_Prt>
+      <Protect>
+        <Main>
+          <Volt>
+            <Upper Value="49000" />
+            <Lower Value="10000" />
+          </Volt>
+          <Curr>
+            <Upper Value="900" />
+          </Curr>
+          <Cap>
+            <Upper Value="900000" />
+          </Cap>
+        </Main>
+      </Protect>
+      <Record>
+        <Main>
+          <Time Value="5000" />
+          <Volt Value="100" />
+        </Main>
+      </Record>
+    </Whole_Prt>
+    <Step_Info Num="177">
+      <Step1 Step_ID="1" Step_Type="4">
+        <Limit>
+          <Main>
+            <Time Value="1800000" />
+          </Main>
+        </Limit>
+      </Step1>
+      <Step2 Step_ID="2" Step_Type="7">
+        <Limit>
+          <Main>
+            <Curr Value="54" />
+            <Volt Value="41000" />
+            <Time Value="20220000" />
+            <Cap Value="810000" />
+            <Stop_Curr Value="2" />
+          </Main>
+        </Limit>
+      </Step2>
+      <Step3 Step_ID="3" Step_Type="4">
+        <Limit>
+          <Main>
+            <Time Value="1800000" />
+          </Main>
+          <Other CndCount="3">
+            <Cnd1 type="22" Function="0" CmpType="3" Jump_Line="175" Value="0" TimeGoto="0" ExpressionName="CVLeak" Expression="LS_Current - 0.003" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+            <Cnd2 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser7" Expression="0.0" ThrowParam=" 0" GlobleUserID="77" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+            <Cnd3 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser8" Expression="0.0" ThrowParam=" 0" GlobleUserID="78" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step3>
+      <Step4 Step_ID="4" Step_Type="2">
+        <Limit>
+          <Main>
+            <Curr Value="54" />
+            <Time Value="16544000" />
+            <Cap Value="810000" />
+            <Stop_Volt Value="15000" />
+          </Main>
+          <Other CndCount="1">
+            <Cnd1 type="22" Function="0" CmpType="5" Jump_Line="127" Value="0" TimeGoto="0" ExpressionName="DipCut" Expression="Voltage - 2.65" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step4>
+      <Step5 Step_ID="5" Step_Type="4">
+        <Limit>
+          <Main>
+            <Time Value="1800000" />
+          </Main>
+          <Other CndCount="4">
+            <Cnd1 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser1" Expression="User7" ThrowParam=" 0" GlobleUserID="71" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+            <Cnd2 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser2" Expression="User7" ThrowParam=" 0" GlobleUserID="72" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+            <Cnd3 type="22" Function="0" CmpType="5" Jump_Line="175" Value="0" TimeGoto="0" ExpressionName="CrefGuard" Expression="User1 - 0.09" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+            <Cnd4 type="22" Function="0" CmpType="3" Jump_Line="175" Value="0" TimeGoto="0" ExpressionName="CrefHigh" Expression="User1 - 0.26" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step5>
+      <Step6 Step_ID="6" Step_Type="1">
+        <Limit>
+          <Main>
+            <Curr Value="54" />
+            <Time Value="3677000" />
+            <Cap Value="180000" />
+            <Stop_Volt Value="41000" />
+          </Main>
+          <Other CndCount="1">
+            <Cnd1 type="22" Function="0" CmpType="3" Jump_Line="65526" Value="0" TimeGoto="0" ExpressionName="SOC20" Expression="ChargeAh - 0.20*User1" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step6>
+      <Step7 Step_ID="7" Step_Type="4">
+        <Limit>
+          <Main>
+            <Time Value="1800000" />
+          </Main>
+        </Limit>
+      </Step7>
+      <Step8 Step_ID="8" Step_Type="1">
+        <Record>
+          <Main>
+            <Time Value="100" />
+          </Main>
+        </Record>
+        <Limit>
+          <Main>
+            <Curr Value="27" />
+            <Time Value="10000" />
+            <Stop_Volt Value="41540" />
+          </Main>
+        </Limit>
+      </Step8>
+      <Step9 Step_ID="9" Step_Type="4">
+        <Record>
+          <Main>
+            <Time Value="100" />
+          </Main>
+        </Record>
+        <Limit>
+          <Main>
+            <Time Value="60000" />
+          </Main>
+        </Limit>
+      </Step9>
+      <Step10 Step_ID="10" Step_Type="2">
+        <Record>
+          <Main>
+            <Time Value="100" />
+          </Main>
+        </Record>
+        <Limit>
+          <Main>
+            <Curr Value="27" />
+            <Time Value="10000" />
+            <Stop_Volt Value="26500" />
+          </Main>
+        </Limit>
+      </Step10>
+      <Step11 Step_ID="11" Step_Type="4">
+        <Record>
+          <Main>
+            <Time Value="100" />
+          </Main>
+        </Record>
+        <Limit>
+          <Main>
+            <Time Value="60000" />
+          </Main>
+        </Limit>
+      </Step11>
+      <Step12 Step_ID="12" Step_Type="1">
+        <Record>
+          <Main>
+            <Time Value="100" />
+          </Main>
+        </Record>
+        <Limit>
+          <Main>
+            <Curr Value="54" />
+            <Time Value="10000" />
+            <Stop_Volt Value="42080" />
+          </Main>
+        </Limit>
+      </Step12>
+      <Step13 Step_ID="13" Step_Type="4">
+        <Record>
+          <Main>
+            <Time Value="100" />
+          </Main>
+        </Record>
+        <Limit>
+          <Main>
+            <Time Value="60000" />
+          </Main>
+        </Limit>
+      </Step13>
+      <Step14 Step_ID="14" Step_Type="2">
+        <Record>
+          <Main>
+            <Time Value="100" />
+          </Main>
+        </Record>
+        <Limit>
+          <Main>
+            <Curr Value="54" />
+            <Time Value="10000" />
+            <Stop_Volt Value="26500" />
+          </Main>
+        </Limit>
+      </Step14>
+      <Step15 Step_ID="15" Step_Type="4">
+        <Record>
+          <Main>
+            <Time Value="100" />
+          </Main>
+        </Record>
+        <Limit>
+          <Main>
+            <Time Value="60000" />
+          </Main>
+        </Limit>
+      </Step15>
+      <Step16 Step_ID="16" Step_Type="1">
+        <Record>
+          <Main>
+            <Time Value="100" />
+          </Main>
+        </Record>
+        <Limit>
+          <Main>
+            <Curr Value="87" />
+            <Time Value="10000" />
+            <Stop_Volt Value="42740" />
+          </Main>
+        </Limit>
+      </Step16>
+      <Step17 Step_ID="17" Step_Type="4">
+        <Record>
+          <Main>
+            <Time Value="100" />
+          </Main>
+        </Record>
+        <Limit>
+          <Main>
+            <Time Value="60000" />
+          </Main>
+        </Limit>
+      </Step17>
+      <Step18 Step_ID="18" Step_Type="2">
+        <Record>
+          <Main>
+            <Time Value="100" />
+          </Main>
+        </Record>
+        <Limit>
+          <Main>
+            <Curr Value="87" />
+            <Time Value="10000" />
+            <Stop_Volt Value="26500" />
+          </Main>
+        </Limit>
+      </Step18>
+      <Step19 Step_ID="19" Step_Type="4">
+        <Record>
+          <Main>
+            <Time Value="100" />
+          </Main>
+        </Record>
+        <Limit>
+          <Main>
+            <Time Value="60000" />
+          </Main>
+        </Limit>
+      </Step19>
+      <Step20 Step_ID="20" Step_Type="1">
+        <Record>
+          <Main>
+            <Time Value="100" />
+          </Main>
+        </Record>
+        <Limit>
+          <Main>
+            <Curr Value="98" />
+            <Time Value="10000" />
+            <Stop_Volt Value="42960" />
+          </Main>
+        </Limit>
+      </Step20>
+      <Step21 Step_ID="21" Step_Type="4">
+        <Record>
+          <Main>
+            <Time Value="100" />
+          </Main>
+        </Record>
+        <Limit>
+          <Main>
+            <Time Value="60000" />
+          </Main>
+        </Limit>
+      </Step21>
+      <Step22 Step_ID="22" Step_Type="2">
+        <Record>
+          <Main>
+            <Time Value="100" />
+          </Main>
+        </Record>
+        <Limit>
+          <Main>
+            <Curr Value="98" />
+            <Time Value="10000" />
+            <Stop_Volt Value="26500" />
+          </Main>
+        </Limit>
+      </Step22>
+      <Step23 Step_ID="23" Step_Type="4">
+        <Record>
+          <Main>
+            <Time Value="100" />
+          </Main>
+        </Record>
+        <Limit>
+          <Main>
+            <Time Value="60000" />
+          </Main>
+        </Limit>
+      </Step23>
+      <Step24 Step_ID="24" Step_Type="1">
+        <Limit>
+          <Main>
+            <Curr Value="54" />
+            <Time Value="5209000" />
+            <Cap Value="270000" />
+            <Stop_Volt Value="41000" />
+          </Main>
+          <Other CndCount="1">
+            <Cnd1 type="22" Function="0" CmpType="3" Jump_Line="65526" Value="0" TimeGoto="0" ExpressionName="SOC50" Expression="ChargeAh - 0.30*User1" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step24>
+      <Step25 Step_ID="25" Step_Type="4">
+        <Limit>
+          <Main>
+            <Time Value="1800000" />
+          </Main>
+        </Limit>
+      </Step25>
+      <Step26 Step_ID="26" Step_Type="1">
+        <Record>
+          <Main>
+            <Time Value="100" />
+          </Main>
+        </Record>
+        <Limit>
+          <Main>
+            <Curr Value="27" />
+            <Time Value="10000" />
+            <Stop_Volt Value="41540" />
+          </Main>
+        </Limit>
+      </Step26>
+      <Step27 Step_ID="27" Step_Type="4">
+        <Record>
+          <Main>
+            <Time Value="100" />
+          </Main>
+        </Record>
+        <Limit>
+          <Main>
+            <Time Value="60000" />
+          </Main>
+        </Limit>
+      </Step27>
+      <Step28 Step_ID="28" Step_Type="2">
+        <Record>
+          <Main>
+            <Time Value="100" />
+          </Main>
+        </Record>
+        <Limit>
+          <Main>
+            <Curr Value="27" />
+            <Time Value="10000" />
+            <Stop_Volt Value="26500" />
+          </Main>
+        </Limit>
+      </Step28>
+      <Step29 Step_ID="29" Step_Type="4">
+        <Record>
+          <Main>
+            <Time Value="100" />
+          </Main>
+        </Record>
+        <Limit>
+          <Main>
+            <Time Value="60000" />
+          </Main>
+        </Limit>
+      </Step29>
+      <Step30 Step_ID="30" Step_Type="1">
+        <Record>
+          <Main>
+            <Time Value="100" />
+          </Main>
+        </Record>
+        <Limit>
+          <Main>
+            <Curr Value="54" />
+            <Time Value="10000" />
+            <Stop_Volt Value="42080" />
+          </Main>
+        </Limit>
+      </Step30>
+      <Step31 Step_ID="31" Step_Type="4">
+        <Record>
+          <Main>
+            <Time Value="100" />
+          </Main>
+        </Record>
+        <Limit>
+          <Main>
+            <Time Value="60000" />
+          </Main>
+        </Limit>
+      </Step31>
+      <Step32 Step_ID="32" Step_Type="2">
+        <Record>
+          <Main>
+            <Time Value="100" />
+          </Main>
+        </Record>
+        <Limit>
+          <Main>
+            <Curr Value="54" />
+            <Time Value="10000" />
+            <Stop_Volt Value="26500" />
+          </Main>
+        </Limit>
+      </Step32>
+      <Step33 Step_ID="33" Step_Type="4">
+        <Record>
+          <Main>
+            <Time Value="100" />
+          </Main>
+        </Record>
+        <Limit>
+          <Main>
+            <Time Value="60000" />
+          </Main>
+        </Limit>
+      </Step33>
+      <Step34 Step_ID="34" Step_Type="1">
+        <Record>
+          <Main>
+            <Time Value="100" />
+          </Main>
+        </Record>
+        <Limit>
+          <Main>
+            <Curr Value="87" />
+            <Time Value="10000" />
+            <Stop_Volt Value="42740" />
+          </Main>
+        </Limit>
+      </Step34>
+      <Step35 Step_ID="35" Step_Type="4">
+        <Record>
+          <Main>
+            <Time Value="100" />
+          </Main>
+        </Record>
+        <Limit>
+          <Main>
+            <Time Value="60000" />
+          </Main>
+        </Limit>
+      </Step35>
+      <Step36 Step_ID="36" Step_Type="2">
+        <Record>
+          <Main>
+            <Time Value="100" />
+          </Main>
+        </Record>
+        <Limit>
+          <Main>
+            <Curr Value="87" />
+            <Time Value="10000" />
+            <Stop_Volt Value="26500" />
+          </Main>
+        </Limit>
+      </Step36>
+      <Step37 Step_ID="37" Step_Type="4">
+        <Record>
+          <Main>
+            <Time Value="100" />
+          </Main>
+        </Record>
+        <Limit>
+          <Main>
+            <Time Value="60000" />
+          </Main>
+        </Limit>
+      </Step37>
+      <Step38 Step_ID="38" Step_Type="1">
+        <Record>
+          <Main>
+            <Time Value="100" />
+          </Main>
+        </Record>
+        <Limit>
+          <Main>
+            <Curr Value="98" />
+            <Time Value="10000" />
+            <Stop_Volt Value="42960" />
+          </Main>
+        </Limit>
+      </Step38>
+      <Step39 Step_ID="39" Step_Type="4">
+        <Record>
+          <Main>
+            <Time Value="100" />
+          </Main>
+        </Record>
+        <Limit>
+          <Main>
+            <Time Value="60000" />
+          </Main>
+        </Limit>
+      </Step39>
+      <Step40 Step_ID="40" Step_Type="2">
+        <Record>
+          <Main>
+            <Time Value="100" />
+          </Main>
+        </Record>
+        <Limit>
+          <Main>
+            <Curr Value="98" />
+            <Time Value="10000" />
+            <Stop_Volt Value="26500" />
+          </Main>
+        </Limit>
+      </Step40>
+      <Step41 Step_ID="41" Step_Type="4">
+        <Record>
+          <Main>
+            <Time Value="100" />
+          </Main>
+        </Record>
+        <Limit>
+          <Main>
+            <Time Value="60000" />
+          </Main>
+        </Limit>
+      </Step41>
+      <Step42 Step_ID="42" Step_Type="1">
+        <Limit>
+          <Main>
+            <Curr Value="54" />
+            <Time Value="5209000" />
+            <Cap Value="270000" />
+            <Stop_Volt Value="41000" />
+          </Main>
+          <Other CndCount="1">
+            <Cnd1 type="22" Function="0" CmpType="3" Jump_Line="65526" Value="0" TimeGoto="0" ExpressionName="SOC80" Expression="ChargeAh - 0.30*User1" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step42>
+      <Step43 Step_ID="43" Step_Type="4">
+        <Limit>
+          <Main>
+            <Time Value="1800000" />
+          </Main>
+        </Limit>
+      </Step43>
+      <Step44 Step_ID="44" Step_Type="1">
+        <Record>
+          <Main>
+            <Time Value="100" />
+          </Main>
+        </Record>
+        <Limit>
+          <Main>
+            <Curr Value="27" />
+            <Time Value="10000" />
+            <Stop_Volt Value="41540" />
+          </Main>
+        </Limit>
+      </Step44>
+      <Step45 Step_ID="45" Step_Type="4">
+        <Record>
+          <Main>
+            <Time Value="100" />
+          </Main>
+        </Record>
+        <Limit>
+          <Main>
+            <Time Value="60000" />
+          </Main>
+        </Limit>
+      </Step45>
+      <Step46 Step_ID="46" Step_Type="2">
+        <Record>
+          <Main>
+            <Time Value="100" />
+          </Main>
+        </Record>
+        <Limit>
+          <Main>
+            <Curr Value="27" />
+            <Time Value="10000" />
+            <Stop_Volt Value="26500" />
+          </Main>
+        </Limit>
+      </Step46>
+      <Step47 Step_ID="47" Step_Type="4">
+        <Record>
+          <Main>
+            <Time Value="100" />
+          </Main>
+        </Record>
+        <Limit>
+          <Main>
+            <Time Value="60000" />
+          </Main>
+        </Limit>
+      </Step47>
+      <Step48 Step_ID="48" Step_Type="1">
+        <Record>
+          <Main>
+            <Time Value="100" />
+          </Main>
+        </Record>
+        <Limit>
+          <Main>
+            <Curr Value="54" />
+            <Time Value="10000" />
+            <Stop_Volt Value="42080" />
+          </Main>
+        </Limit>
+      </Step48>
+      <Step49 Step_ID="49" Step_Type="4">
+        <Record>
+          <Main>
+            <Time Value="100" />
+          </Main>
+        </Record>
+        <Limit>
+          <Main>
+            <Time Value="60000" />
+          </Main>
+        </Limit>
+      </Step49>
+      <Step50 Step_ID="50" Step_Type="2">
+        <Record>
+          <Main>
+            <Time Value="100" />
+          </Main>
+        </Record>
+        <Limit>
+          <Main>
+            <Curr Value="54" />
+            <Time Value="10000" />
+            <Stop_Volt Value="26500" />
+          </Main>
+        </Limit>
+      </Step50>
+      <Step51 Step_ID="51" Step_Type="4">
+        <Record>
+          <Main>
+            <Time Value="100" />
+          </Main>
+        </Record>
+        <Limit>
+          <Main>
+            <Time Value="60000" />
+          </Main>
+        </Limit>
+      </Step51>
+      <Step52 Step_ID="52" Step_Type="1">
+        <Record>
+          <Main>
+            <Time Value="100" />
+          </Main>
+        </Record>
+        <Limit>
+          <Main>
+            <Curr Value="87" />
+            <Time Value="10000" />
+            <Stop_Volt Value="42740" />
+          </Main>
+        </Limit>
+      </Step52>
+      <Step53 Step_ID="53" Step_Type="4">
+        <Record>
+          <Main>
+            <Time Value="100" />
+          </Main>
+        </Record>
+        <Limit>
+          <Main>
+            <Time Value="60000" />
+          </Main>
+        </Limit>
+      </Step53>
+      <Step54 Step_ID="54" Step_Type="2">
+        <Record>
+          <Main>
+            <Time Value="100" />
+          </Main>
+        </Record>
+        <Limit>
+          <Main>
+            <Curr Value="87" />
+            <Time Value="10000" />
+            <Stop_Volt Value="26500" />
+          </Main>
+        </Limit>
+      </Step54>
+      <Step55 Step_ID="55" Step_Type="4">
+        <Record>
+          <Main>
+            <Time Value="100" />
+          </Main>
+        </Record>
+        <Limit>
+          <Main>
+            <Time Value="60000" />
+          </Main>
+        </Limit>
+      </Step55>
+      <Step56 Step_ID="56" Step_Type="1">
+        <Record>
+          <Main>
+            <Time Value="100" />
+          </Main>
+        </Record>
+        <Limit>
+          <Main>
+            <Curr Value="98" />
+            <Time Value="10000" />
+            <Stop_Volt Value="42960" />
+          </Main>
+        </Limit>
+      </Step56>
+      <Step57 Step_ID="57" Step_Type="4">
+        <Record>
+          <Main>
+            <Time Value="100" />
+          </Main>
+        </Record>
+        <Limit>
+          <Main>
+            <Time Value="60000" />
+          </Main>
+        </Limit>
+      </Step57>
+      <Step58 Step_ID="58" Step_Type="2">
+        <Record>
+          <Main>
+            <Time Value="100" />
+          </Main>
+        </Record>
+        <Limit>
+          <Main>
+            <Curr Value="98" />
+            <Time Value="10000" />
+            <Stop_Volt Value="26500" />
+          </Main>
+        </Limit>
+      </Step58>
+      <Step59 Step_ID="59" Step_Type="4">
+        <Record>
+          <Main>
+            <Time Value="100" />
+          </Main>
+        </Record>
+        <Limit>
+          <Main>
+            <Time Value="60000" />
+          </Main>
+          <Other CndCount="2">
+            <Cnd1 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser7" Expression="0.0" ThrowParam=" 0" GlobleUserID="77" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+            <Cnd2 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser8" Expression="0.0" ThrowParam=" 0" GlobleUserID="78" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step59>
+      <Step60 Step_ID="60" Step_Type="2">
+        <Limit>
+          <Main>
+            <Curr Value="54" />
+            <Time Value="13174000" />
+            <Cap Value="720000" />
+            <Stop_Volt Value="15000" />
+          </Main>
+          <Other CndCount="1">
+            <Cnd1 type="22" Function="0" CmpType="5" Jump_Line="130" Value="0" TimeGoto="0" ExpressionName="DipCut" Expression="Voltage - 2.65" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step60>
+      <Step61 Step_ID="61" Step_Type="4">
+        <Limit>
+          <Main>
+            <Time Value="1800000" />
+          </Main>
+        </Limit>
+      </Step61>
+      <Step62 Step_ID="62" Step_Type="4">
+        <Limit>
+          <Main>
+            <Time Value="600000" />
+          </Main>
+          <Other CndCount="1">
+            <Cnd1 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser8" Expression="0.0" ThrowParam=" 0" GlobleUserID="78" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step62>
+      <Step63 Step_ID="63" Step_Type="1">
+        <Limit>
+          <Main>
+            <Curr Value="54" />
+            <Time Value="1839000" />
+            <Stop_Volt Value="41000" />
+          </Main>
+          <Other CndCount="1">
+            <Cnd1 type="22" Function="0" CmpType="3" Jump_Line="65526" Value="0" TimeGoto="0" ExpressionName="Pre10" Expression="ChargeAh - 0.1*User1" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step63>
+      <Step64 Step_ID="64" Step_Type="4">
+        <Limit>
+          <Main>
+            <Time Value="120000" />
+          </Main>
+          <Other CndCount="1">
+            <Cnd1 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser6" Expression="LS_ChargeAh" ThrowParam=" 0" GlobleUserID="76" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step64>
+      <Step65 Step_ID="65" Step_Type="1">
+        <Record>
+          <Main>
+            <Time Value="100" />
+          </Main>
+        </Record>
+        <Limit>
+          <Main>
+            <Curr Value="136" />
+            <Time Value="1000" />
+            <Stop_Volt Value="43720" />
+          </Main>
+          <Other CndCount="1">
+            <Cnd1 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser3" Expression="LS_Voltage" ThrowParam=" 0" GlobleUserID="73" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step65>
+      <Step66 Step_ID="66" Step_Type="4">
+        <Record>
+          <Main>
+            <Time Value="100" />
+          </Main>
+        </Record>
+        <Limit>
+          <Main>
+            <Time Value="5000" />
+          </Main>
+          <Other CndCount="1">
+            <Cnd1 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser4" Expression="(LS_Voltage - User3)/(LS_Current + 0.000001)" ThrowParam=" 0" GlobleUserID="74" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step66>
+      <Step67 Step_ID="67" Step_Type="1">
+        <Limit>
+          <Main>
+            <Curr Value="136" />
+            <Time Value="5515000" />
+            <Cap Value="612000" />
+            <Stop_Volt Value="43720" />
+          </Main>
+          <Other CndCount="4">
+            <Cnd1 type="22" Function="0" CmpType="3" Jump_Line="154" Value="0" TimeGoto="0" ExpressionName="RHigh" Expression="User4 - 2" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+            <Cnd2 type="22" Function="0" CmpType="5" Jump_Line="154" Value="0" TimeGoto="0" ExpressionName="RLow" Expression="User4 - 0.26" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+            <Cnd3 type="22" Function="0" CmpType="3" Jump_Line="65526" Value="0" TimeGoto="0" ExpressionName="Ceiling" Expression="Voltage - 0.82*Current*User4 - 4.08" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+            <Cnd4 type="22" Function="0" CmpType="3" Jump_Line="65526" Value="0" TimeGoto="0" ExpressionName="CapTarget" Expression="ChargeAh - 0.8*User1" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step67>
+      <Step68 Step_ID="68" Step_Type="4">
+        <Record>
+          <Main>
+            <Time Value="100" />
+          </Main>
+        </Record>
+        <Limit>
+          <Main>
+            <Time Value="600000" />
+          </Main>
+          <Other CndCount="3">
+            <Cnd1 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser5" Expression="LS_ChargeAh" ThrowParam=" 0" GlobleUserID="75" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+            <Cnd2 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser7" Expression="0.0" ThrowParam=" 0" GlobleUserID="77" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+            <Cnd3 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser8" Expression="0.0" ThrowParam=" 0" GlobleUserID="78" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step68>
+      <Step69 Step_ID="69" Step_Type="2">
+        <Limit>
+          <Main>
+            <Curr Value="87" />
+            <Time Value="9191000" />
+            <Cap Value="720000" />
+            <Stop_Volt Value="15000" />
+          </Main>
+          <Other CndCount="1">
+            <Cnd1 type="22" Function="0" CmpType="5" Jump_Line="133" Value="0" TimeGoto="0" ExpressionName="DipCut" Expression="Voltage - 2.65" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step69>
+      <Step70 Step_ID="70" Step_Type="4">
+        <Limit>
+          <Main>
+            <Time Value="600000" />
+          </Main>
+          <Other CndCount="2">
+            <Cnd1 type="22" Function="0" CmpType="5" Jump_Line="175" Value="0" TimeGoto="0" ExpressionName="Collapse" Expression="User7 - 0.5*User1" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+            <Cnd2 type="22" Function="0" CmpType="5" Jump_Line="175" Value="0" TimeGoto="0" ExpressionName="CELow" Expression="User7 - 0.9*(User5 + User6)" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step70>
+      <Step71 Step_ID="71" Step_Type="5">
+        <Limit>
+          <Other>
+            <Start_Step Value="62" />
+            <Cycle_Count Value="1" />
+          </Other>
+        </Limit>
+      </Step71>
+      <Step72 Step_ID="72" Step_Type="4">
+        <Limit>
+          <Main>
+            <Time Value="600000" />
+          </Main>
+          <Other CndCount="1">
+            <Cnd1 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser8" Expression="0.0" ThrowParam=" 0" GlobleUserID="78" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step72>
+      <Step73 Step_ID="73" Step_Type="1">
+        <Limit>
+          <Main>
+            <Curr Value="54" />
+            <Time Value="1839000" />
+            <Stop_Volt Value="41000" />
+          </Main>
+          <Other CndCount="1">
+            <Cnd1 type="22" Function="0" CmpType="3" Jump_Line="65526" Value="0" TimeGoto="0" ExpressionName="Pre10" Expression="ChargeAh - 0.1*User1" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step73>
+      <Step74 Step_ID="74" Step_Type="4">
+        <Limit>
+          <Main>
+            <Time Value="120000" />
+          </Main>
+          <Other CndCount="1">
+            <Cnd1 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser6" Expression="LS_ChargeAh" ThrowParam=" 0" GlobleUserID="76" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step74>
+      <Step75 Step_ID="75" Step_Type="1">
+        <Record>
+          <Main>
+            <Time Value="100" />
+          </Main>
+        </Record>
+        <Limit>
+          <Main>
+            <Curr Value="271" />
+            <Time Value="1000" />
+            <Stop_Volt Value="46420" />
+          </Main>
+          <Other CndCount="1">
+            <Cnd1 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser3" Expression="LS_Voltage" ThrowParam=" 0" GlobleUserID="73" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step75>
+      <Step76 Step_ID="76" Step_Type="4">
+        <Record>
+          <Main>
+            <Time Value="100" />
+          </Main>
+        </Record>
+        <Limit>
+          <Main>
+            <Time Value="5000" />
+          </Main>
+          <Other CndCount="1">
+            <Cnd1 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser4" Expression="(LS_Voltage - User3)/(LS_Current + 0.000001)" ThrowParam=" 0" GlobleUserID="74" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step76>
+      <Step77 Step_ID="77" Step_Type="1">
+        <Limit>
+          <Main>
+            <Curr Value="271" />
+            <Time Value="2758000" />
+            <Cap Value="612000" />
+            <Stop_Volt Value="46420" />
+          </Main>
+          <Other CndCount="4">
+            <Cnd1 type="22" Function="0" CmpType="3" Jump_Line="156" Value="0" TimeGoto="0" ExpressionName="RHigh" Expression="User4 - 2" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+            <Cnd2 type="22" Function="0" CmpType="5" Jump_Line="156" Value="0" TimeGoto="0" ExpressionName="RLow" Expression="User4 - 0.26" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+            <Cnd3 type="22" Function="0" CmpType="3" Jump_Line="65526" Value="0" TimeGoto="0" ExpressionName="Ceiling" Expression="Voltage - 0.82*Current*User4 - 4.08" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+            <Cnd4 type="22" Function="0" CmpType="3" Jump_Line="65526" Value="0" TimeGoto="0" ExpressionName="CapTarget" Expression="ChargeAh - 0.8*User1" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step77>
+      <Step78 Step_ID="78" Step_Type="4">
+        <Record>
+          <Main>
+            <Time Value="100" />
+          </Main>
+        </Record>
+        <Limit>
+          <Main>
+            <Time Value="600000" />
+          </Main>
+          <Other CndCount="3">
+            <Cnd1 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser5" Expression="LS_ChargeAh" ThrowParam=" 0" GlobleUserID="75" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+            <Cnd2 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser7" Expression="0.0" ThrowParam=" 0" GlobleUserID="77" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+            <Cnd3 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser8" Expression="0.0" ThrowParam=" 0" GlobleUserID="78" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step78>
+      <Step79 Step_ID="79" Step_Type="2">
+        <Limit>
+          <Main>
+            <Curr Value="87" />
+            <Time Value="9191000" />
+            <Cap Value="720000" />
+            <Stop_Volt Value="15000" />
+          </Main>
+          <Other CndCount="1">
+            <Cnd1 type="22" Function="0" CmpType="5" Jump_Line="136" Value="0" TimeGoto="0" ExpressionName="DipCut" Expression="Voltage - 2.65" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step79>
+      <Step80 Step_ID="80" Step_Type="4">
+        <Limit>
+          <Main>
+            <Time Value="600000" />
+          </Main>
+          <Other CndCount="2">
+            <Cnd1 type="22" Function="0" CmpType="5" Jump_Line="175" Value="0" TimeGoto="0" ExpressionName="Collapse" Expression="User7 - 0.5*User1" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+            <Cnd2 type="22" Function="0" CmpType="5" Jump_Line="175" Value="0" TimeGoto="0" ExpressionName="CELow" Expression="User7 - 0.9*(User5 + User6)" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step80>
+      <Step81 Step_ID="81" Step_Type="5">
+        <Limit>
+          <Other>
+            <Start_Step Value="72" />
+            <Cycle_Count Value="1" />
+          </Other>
+        </Limit>
+      </Step81>
+      <Step82 Step_ID="82" Step_Type="4">
+        <Limit>
+          <Main>
+            <Time Value="600000" />
+          </Main>
+          <Other CndCount="1">
+            <Cnd1 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser8" Expression="0.0" ThrowParam=" 0" GlobleUserID="78" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step82>
+      <Step83 Step_ID="83" Step_Type="1">
+        <Limit>
+          <Main>
+            <Curr Value="54" />
+            <Time Value="1839000" />
+            <Stop_Volt Value="41000" />
+          </Main>
+          <Other CndCount="1">
+            <Cnd1 type="22" Function="0" CmpType="3" Jump_Line="65526" Value="0" TimeGoto="0" ExpressionName="Pre10" Expression="ChargeAh - 0.1*User1" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step83>
+      <Step84 Step_ID="84" Step_Type="4">
+        <Limit>
+          <Main>
+            <Time Value="120000" />
+          </Main>
+          <Other CndCount="1">
+            <Cnd1 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser6" Expression="LS_ChargeAh" ThrowParam=" 0" GlobleUserID="76" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step84>
+      <Step85 Step_ID="85" Step_Type="1">
+        <Record>
+          <Main>
+            <Time Value="100" />
+          </Main>
+        </Record>
+        <Limit>
+          <Main>
+            <Curr Value="407" />
+            <Time Value="1000" />
+            <Stop_Volt Value="48800" />
+          </Main>
+          <Other CndCount="1">
+            <Cnd1 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser3" Expression="LS_Voltage" ThrowParam=" 0" GlobleUserID="73" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step85>
+      <Step86 Step_ID="86" Step_Type="4">
+        <Record>
+          <Main>
+            <Time Value="100" />
+          </Main>
+        </Record>
+        <Limit>
+          <Main>
+            <Time Value="5000" />
+          </Main>
+          <Other CndCount="1">
+            <Cnd1 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser4" Expression="(LS_Voltage - User3)/(LS_Current + 0.000001)" ThrowParam=" 0" GlobleUserID="74" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step86>
+      <Step87 Step_ID="87" Step_Type="1">
+        <Limit>
+          <Main>
+            <Curr Value="407" />
+            <Time Value="1839000" />
+            <Cap Value="612000" />
+            <Stop_Volt Value="48800" />
+          </Main>
+          <Other CndCount="4">
+            <Cnd1 type="22" Function="0" CmpType="3" Jump_Line="158" Value="0" TimeGoto="0" ExpressionName="RHigh" Expression="User4 - 2" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+            <Cnd2 type="22" Function="0" CmpType="5" Jump_Line="158" Value="0" TimeGoto="0" ExpressionName="RLow" Expression="User4 - 0.26" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+            <Cnd3 type="22" Function="0" CmpType="3" Jump_Line="65526" Value="0" TimeGoto="0" ExpressionName="Ceiling" Expression="Voltage - 0.82*Current*User4 - 4.08" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+            <Cnd4 type="22" Function="0" CmpType="3" Jump_Line="65526" Value="0" TimeGoto="0" ExpressionName="CapTarget" Expression="ChargeAh - 0.8*User1" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step87>
+      <Step88 Step_ID="88" Step_Type="4">
+        <Record>
+          <Main>
+            <Time Value="100" />
+          </Main>
+        </Record>
+        <Limit>
+          <Main>
+            <Time Value="600000" />
+          </Main>
+          <Other CndCount="3">
+            <Cnd1 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser5" Expression="LS_ChargeAh" ThrowParam=" 0" GlobleUserID="75" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+            <Cnd2 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser7" Expression="0.0" ThrowParam=" 0" GlobleUserID="77" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+            <Cnd3 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser8" Expression="0.0" ThrowParam=" 0" GlobleUserID="78" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step88>
+      <Step89 Step_ID="89" Step_Type="2">
+        <Limit>
+          <Main>
+            <Curr Value="87" />
+            <Time Value="9191000" />
+            <Cap Value="720000" />
+            <Stop_Volt Value="15000" />
+          </Main>
+          <Other CndCount="1">
+            <Cnd1 type="22" Function="0" CmpType="5" Jump_Line="139" Value="0" TimeGoto="0" ExpressionName="DipCut" Expression="Voltage - 2.65" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step89>
+      <Step90 Step_ID="90" Step_Type="4">
+        <Limit>
+          <Main>
+            <Time Value="600000" />
+          </Main>
+          <Other CndCount="2">
+            <Cnd1 type="22" Function="0" CmpType="5" Jump_Line="175" Value="0" TimeGoto="0" ExpressionName="Collapse" Expression="User7 - 0.5*User1" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+            <Cnd2 type="22" Function="0" CmpType="5" Jump_Line="175" Value="0" TimeGoto="0" ExpressionName="CELow" Expression="User7 - 0.9*(User5 + User6)" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step90>
+      <Step91 Step_ID="91" Step_Type="5">
+        <Limit>
+          <Other>
+            <Start_Step Value="82" />
+            <Cycle_Count Value="1" />
+          </Other>
+        </Limit>
+      </Step91>
+      <Step92 Step_ID="92" Step_Type="4">
+        <Limit>
+          <Main>
+            <Time Value="600000" />
+          </Main>
+          <Other CndCount="1">
+            <Cnd1 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser8" Expression="0.0" ThrowParam=" 0" GlobleUserID="78" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step92>
+      <Step93 Step_ID="93" Step_Type="1">
+        <Limit>
+          <Main>
+            <Curr Value="54" />
+            <Time Value="1839000" />
+            <Stop_Volt Value="41000" />
+          </Main>
+          <Other CndCount="1">
+            <Cnd1 type="22" Function="0" CmpType="3" Jump_Line="65526" Value="0" TimeGoto="0" ExpressionName="Pre10" Expression="ChargeAh - 0.1*User1" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step93>
+      <Step94 Step_ID="94" Step_Type="4">
+        <Limit>
+          <Main>
+            <Time Value="120000" />
+          </Main>
+          <Other CndCount="2">
+            <Cnd1 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser6" Expression="LS_ChargeAh" ThrowParam=" 0" GlobleUserID="76" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+            <Cnd2 type="22" Function="0" CmpType="3" Jump_Line="166" Value="0" TimeGoto="0" ExpressionName="SkipPre" Expression="User4 - 1.7293" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step94>
+      <Step95 Step_ID="95" Step_Type="1">
+        <Record>
+          <Main>
+            <Time Value="100" />
+          </Main>
+        </Record>
+        <Limit>
+          <Main>
+            <Curr Value="543" />
+            <Time Value="1000" />
+            <Stop_Volt Value="48800" />
+          </Main>
+          <Other CndCount="1">
+            <Cnd1 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser3" Expression="LS_Voltage" ThrowParam=" 0" GlobleUserID="73" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step95>
+      <Step96 Step_ID="96" Step_Type="4">
+        <Record>
+          <Main>
+            <Time Value="100" />
+          </Main>
+        </Record>
+        <Limit>
+          <Main>
+            <Time Value="5000" />
+          </Main>
+          <Other CndCount="1">
+            <Cnd1 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser4" Expression="(LS_Voltage - User3)/(LS_Current + 0.000001)" ThrowParam=" 0" GlobleUserID="74" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step96>
+      <Step97 Step_ID="97" Step_Type="1">
+        <Limit>
+          <Main>
+            <Curr Value="543" />
+            <Time Value="1410000" />
+            <Cap Value="612000" />
+            <Stop_Volt Value="48800" />
+          </Main>
+          <Other CndCount="5">
+            <Cnd1 type="22" Function="0" CmpType="3" Jump_Line="160" Value="0" TimeGoto="0" ExpressionName="RHigh" Expression="User4 - 2" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+            <Cnd2 type="22" Function="0" CmpType="5" Jump_Line="160" Value="0" TimeGoto="0" ExpressionName="RLow" Expression="User4 - 0.26" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+            <Cnd3 type="22" Function="0" CmpType="3" Jump_Line="166" Value="0" TimeGoto="0" ExpressionName="SkipHot" Expression="User4 - 1.7293" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+            <Cnd4 type="22" Function="0" CmpType="3" Jump_Line="65526" Value="0" TimeGoto="0" ExpressionName="Ceiling" Expression="Voltage - 0.82*Current*User4 - 4.08" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+            <Cnd5 type="22" Function="0" CmpType="3" Jump_Line="65526" Value="0" TimeGoto="0" ExpressionName="CapTarget" Expression="ChargeAh - 0.8*User1" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step97>
+      <Step98 Step_ID="98" Step_Type="4">
+        <Record>
+          <Main>
+            <Time Value="100" />
+          </Main>
+        </Record>
+        <Limit>
+          <Main>
+            <Time Value="600000" />
+          </Main>
+          <Other CndCount="3">
+            <Cnd1 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser5" Expression="LS_ChargeAh" ThrowParam=" 0" GlobleUserID="75" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+            <Cnd2 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser7" Expression="0.0" ThrowParam=" 0" GlobleUserID="77" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+            <Cnd3 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser8" Expression="0.0" ThrowParam=" 0" GlobleUserID="78" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step98>
+      <Step99 Step_ID="99" Step_Type="2">
+        <Limit>
+          <Main>
+            <Curr Value="87" />
+            <Time Value="9191000" />
+            <Cap Value="720000" />
+            <Stop_Volt Value="15000" />
+          </Main>
+          <Other CndCount="1">
+            <Cnd1 type="22" Function="0" CmpType="5" Jump_Line="142" Value="0" TimeGoto="0" ExpressionName="DipCut" Expression="Voltage - 2.65" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step99>
+      <Step100 Step_ID="100" Step_Type="4">
+        <Limit>
+          <Main>
+            <Time Value="600000" />
+          </Main>
+          <Other CndCount="2">
+            <Cnd1 type="22" Function="0" CmpType="5" Jump_Line="175" Value="0" TimeGoto="0" ExpressionName="Collapse" Expression="User7 - 0.5*User1" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+            <Cnd2 type="22" Function="0" CmpType="5" Jump_Line="175" Value="0" TimeGoto="0" ExpressionName="CELow" Expression="User7 - 0.9*(User5 + User6)" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step100>
+      <Step101 Step_ID="101" Step_Type="5">
+        <Limit>
+          <Other>
+            <Start_Step Value="92" />
+            <Cycle_Count Value="1" />
+          </Other>
+        </Limit>
+      </Step101>
+      <Step102 Step_ID="102" Step_Type="4">
+        <Limit>
+          <Main>
+            <Time Value="600000" />
+          </Main>
+          <Other CndCount="1">
+            <Cnd1 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser8" Expression="0.0" ThrowParam=" 0" GlobleUserID="78" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step102>
+      <Step103 Step_ID="103" Step_Type="1">
+        <Limit>
+          <Main>
+            <Curr Value="54" />
+            <Time Value="1839000" />
+            <Stop_Volt Value="41000" />
+          </Main>
+          <Other CndCount="1">
+            <Cnd1 type="22" Function="0" CmpType="3" Jump_Line="65526" Value="0" TimeGoto="0" ExpressionName="Pre10" Expression="ChargeAh - 0.1*User1" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step103>
+      <Step104 Step_ID="104" Step_Type="4">
+        <Limit>
+          <Main>
+            <Time Value="120000" />
+          </Main>
+          <Other CndCount="2">
+            <Cnd1 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser6" Expression="LS_ChargeAh" ThrowParam=" 0" GlobleUserID="76" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+            <Cnd2 type="22" Function="0" CmpType="3" Jump_Line="169" Value="0" TimeGoto="0" ExpressionName="SkipPre" Expression="User4 - 1.3850" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step104>
+      <Step105 Step_ID="105" Step_Type="1">
+        <Record>
+          <Main>
+            <Time Value="100" />
+          </Main>
+        </Record>
+        <Limit>
+          <Main>
+            <Curr Value="678" />
+            <Time Value="1000" />
+            <Stop_Volt Value="48800" />
+          </Main>
+          <Other CndCount="1">
+            <Cnd1 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser3" Expression="LS_Voltage" ThrowParam=" 0" GlobleUserID="73" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step105>
+      <Step106 Step_ID="106" Step_Type="4">
+        <Record>
+          <Main>
+            <Time Value="100" />
+          </Main>
+        </Record>
+        <Limit>
+          <Main>
+            <Time Value="5000" />
+          </Main>
+          <Other CndCount="1">
+            <Cnd1 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser4" Expression="(LS_Voltage - User3)/(LS_Current + 0.000001)" ThrowParam=" 0" GlobleUserID="74" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step106>
+      <Step107 Step_ID="107" Step_Type="1">
+        <Limit>
+          <Main>
+            <Curr Value="678" />
+            <Time Value="1103000" />
+            <Cap Value="612000" />
+            <Stop_Volt Value="48800" />
+          </Main>
+          <Other CndCount="5">
+            <Cnd1 type="22" Function="0" CmpType="3" Jump_Line="162" Value="0" TimeGoto="0" ExpressionName="RHigh" Expression="User4 - 2" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+            <Cnd2 type="22" Function="0" CmpType="5" Jump_Line="162" Value="0" TimeGoto="0" ExpressionName="RLow" Expression="User4 - 0.26" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+            <Cnd3 type="22" Function="0" CmpType="3" Jump_Line="169" Value="0" TimeGoto="0" ExpressionName="SkipHot" Expression="User4 - 1.3850" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+            <Cnd4 type="22" Function="0" CmpType="3" Jump_Line="65526" Value="0" TimeGoto="0" ExpressionName="Ceiling" Expression="Voltage - 0.82*Current*User4 - 4.08" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+            <Cnd5 type="22" Function="0" CmpType="3" Jump_Line="65526" Value="0" TimeGoto="0" ExpressionName="CapTarget" Expression="ChargeAh - 0.8*User1" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step107>
+      <Step108 Step_ID="108" Step_Type="4">
+        <Record>
+          <Main>
+            <Time Value="100" />
+          </Main>
+        </Record>
+        <Limit>
+          <Main>
+            <Time Value="600000" />
+          </Main>
+          <Other CndCount="3">
+            <Cnd1 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser5" Expression="LS_ChargeAh" ThrowParam=" 0" GlobleUserID="75" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+            <Cnd2 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser7" Expression="0.0" ThrowParam=" 0" GlobleUserID="77" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+            <Cnd3 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser8" Expression="0.0" ThrowParam=" 0" GlobleUserID="78" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step108>
+      <Step109 Step_ID="109" Step_Type="2">
+        <Limit>
+          <Main>
+            <Curr Value="87" />
+            <Time Value="9191000" />
+            <Cap Value="720000" />
+            <Stop_Volt Value="15000" />
+          </Main>
+          <Other CndCount="1">
+            <Cnd1 type="22" Function="0" CmpType="5" Jump_Line="145" Value="0" TimeGoto="0" ExpressionName="DipCut" Expression="Voltage - 2.65" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step109>
+      <Step110 Step_ID="110" Step_Type="4">
+        <Limit>
+          <Main>
+            <Time Value="600000" />
+          </Main>
+          <Other CndCount="2">
+            <Cnd1 type="22" Function="0" CmpType="5" Jump_Line="175" Value="0" TimeGoto="0" ExpressionName="Collapse" Expression="User7 - 0.5*User1" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+            <Cnd2 type="22" Function="0" CmpType="5" Jump_Line="175" Value="0" TimeGoto="0" ExpressionName="CELow" Expression="User7 - 0.9*(User5 + User6)" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step110>
+      <Step111 Step_ID="111" Step_Type="5">
+        <Limit>
+          <Other>
+            <Start_Step Value="102" />
+            <Cycle_Count Value="1" />
+          </Other>
+        </Limit>
+      </Step111>
+      <Step112 Step_ID="112" Step_Type="4">
+        <Limit>
+          <Main>
+            <Time Value="600000" />
+          </Main>
+          <Other CndCount="1">
+            <Cnd1 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser8" Expression="0.0" ThrowParam=" 0" GlobleUserID="78" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step112>
+      <Step113 Step_ID="113" Step_Type="1">
+        <Limit>
+          <Main>
+            <Curr Value="54" />
+            <Time Value="1839000" />
+            <Stop_Volt Value="41000" />
+          </Main>
+          <Other CndCount="1">
+            <Cnd1 type="22" Function="0" CmpType="3" Jump_Line="65526" Value="0" TimeGoto="0" ExpressionName="Pre10" Expression="ChargeAh - 0.1*User1" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step113>
+      <Step114 Step_ID="114" Step_Type="4">
+        <Limit>
+          <Main>
+            <Time Value="120000" />
+          </Main>
+          <Other CndCount="2">
+            <Cnd1 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser6" Expression="LS_ChargeAh" ThrowParam=" 0" GlobleUserID="76" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+            <Cnd2 type="22" Function="0" CmpType="3" Jump_Line="172" Value="0" TimeGoto="0" ExpressionName="SkipPre" Expression="User4 - 1.1536" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step114>
+      <Step115 Step_ID="115" Step_Type="1">
+        <Record>
+          <Main>
+            <Time Value="100" />
+          </Main>
+        </Record>
+        <Limit>
+          <Main>
+            <Curr Value="814" />
+            <Time Value="1000" />
+            <Stop_Volt Value="48800" />
+          </Main>
+          <Other CndCount="1">
+            <Cnd1 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser3" Expression="LS_Voltage" ThrowParam=" 0" GlobleUserID="73" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step115>
+      <Step116 Step_ID="116" Step_Type="4">
+        <Record>
+          <Main>
+            <Time Value="100" />
+          </Main>
+        </Record>
+        <Limit>
+          <Main>
+            <Time Value="5000" />
+          </Main>
+          <Other CndCount="1">
+            <Cnd1 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser4" Expression="(LS_Voltage - User3)/(LS_Current + 0.000001)" ThrowParam=" 0" GlobleUserID="74" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step116>
+      <Step117 Step_ID="117" Step_Type="1">
+        <Limit>
+          <Main>
+            <Curr Value="814" />
+            <Time Value="920000" />
+            <Cap Value="612000" />
+            <Stop_Volt Value="48800" />
+          </Main>
+          <Other CndCount="5">
+            <Cnd1 type="22" Function="0" CmpType="3" Jump_Line="164" Value="0" TimeGoto="0" ExpressionName="RHigh" Expression="User4 - 2" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+            <Cnd2 type="22" Function="0" CmpType="5" Jump_Line="164" Value="0" TimeGoto="0" ExpressionName="RLow" Expression="User4 - 0.26" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+            <Cnd3 type="22" Function="0" CmpType="3" Jump_Line="172" Value="0" TimeGoto="0" ExpressionName="SkipHot" Expression="User4 - 1.1536" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+            <Cnd4 type="22" Function="0" CmpType="3" Jump_Line="65526" Value="0" TimeGoto="0" ExpressionName="Ceiling" Expression="Voltage - 0.82*Current*User4 - 4.08" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+            <Cnd5 type="22" Function="0" CmpType="3" Jump_Line="65526" Value="0" TimeGoto="0" ExpressionName="CapTarget" Expression="ChargeAh - 0.8*User1" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step117>
+      <Step118 Step_ID="118" Step_Type="4">
+        <Record>
+          <Main>
+            <Time Value="100" />
+          </Main>
+        </Record>
+        <Limit>
+          <Main>
+            <Time Value="600000" />
+          </Main>
+          <Other CndCount="3">
+            <Cnd1 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser5" Expression="LS_ChargeAh" ThrowParam=" 0" GlobleUserID="75" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+            <Cnd2 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser7" Expression="0.0" ThrowParam=" 0" GlobleUserID="77" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+            <Cnd3 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser8" Expression="0.0" ThrowParam=" 0" GlobleUserID="78" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step118>
+      <Step119 Step_ID="119" Step_Type="2">
+        <Limit>
+          <Main>
+            <Curr Value="87" />
+            <Time Value="9191000" />
+            <Cap Value="720000" />
+            <Stop_Volt Value="15000" />
+          </Main>
+          <Other CndCount="1">
+            <Cnd1 type="22" Function="0" CmpType="5" Jump_Line="148" Value="0" TimeGoto="0" ExpressionName="DipCut" Expression="Voltage - 2.65" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step119>
+      <Step120 Step_ID="120" Step_Type="4">
+        <Limit>
+          <Main>
+            <Time Value="600000" />
+          </Main>
+          <Other CndCount="2">
+            <Cnd1 type="22" Function="0" CmpType="5" Jump_Line="175" Value="0" TimeGoto="0" ExpressionName="Collapse" Expression="User7 - 0.5*User1" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+            <Cnd2 type="22" Function="0" CmpType="5" Jump_Line="175" Value="0" TimeGoto="0" ExpressionName="CELow" Expression="User7 - 0.9*(User5 + User6)" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step120>
+      <Step121 Step_ID="121" Step_Type="5">
+        <Limit>
+          <Other>
+            <Start_Step Value="112" />
+            <Cycle_Count Value="1" />
+          </Other>
+        </Limit>
+      </Step121>
+      <Step122 Step_ID="122" Step_Type="7">
+        <Limit>
+          <Main>
+            <Curr Value="54" />
+            <Volt Value="41000" />
+            <Time Value="20220000" />
+            <Cap Value="810000" />
+            <Stop_Curr Value="2" />
+          </Main>
+        </Limit>
+      </Step122>
+      <Step123 Step_ID="123" Step_Type="4">
+        <Limit>
+          <Main>
+            <Time Value="1800000" />
+          </Main>
+          <Other CndCount="4">
+            <Cnd1 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser5" Expression="LS_ChargeAh" ThrowParam=" 0" GlobleUserID="75" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+            <Cnd2 type="22" Function="0" CmpType="3" Jump_Line="175" Value="0" TimeGoto="0" ExpressionName="CVLeak" Expression="LS_Current - 0.003" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+            <Cnd3 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser7" Expression="0.0" ThrowParam=" 0" GlobleUserID="77" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+            <Cnd4 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser8" Expression="0.0" ThrowParam=" 0" GlobleUserID="78" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step123>
+      <Step124 Step_ID="124" Step_Type="2">
+        <Limit>
+          <Main>
+            <Curr Value="54" />
+            <Time Value="16544000" />
+            <Cap Value="810000" />
+            <Stop_Volt Value="15000" />
+          </Main>
+          <Other CndCount="1">
+            <Cnd1 type="22" Function="0" CmpType="5" Jump_Line="151" Value="0" TimeGoto="0" ExpressionName="DipCut" Expression="Voltage - 2.65" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step124>
+      <Step125 Step_ID="125" Step_Type="4">
+        <Limit>
+          <Main>
+            <Time Value="1800000" />
+          </Main>
+          <Other CndCount="6">
+            <Cnd1 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser1" Expression="User7" ThrowParam=" 0" GlobleUserID="71" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+            <Cnd2 type="22" Function="0" CmpType="5" Jump_Line="175" Value="0" TimeGoto="0" ExpressionName="CrefGuard" Expression="User1 - 0.09" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+            <Cnd3 type="22" Function="0" CmpType="3" Jump_Line="175" Value="0" TimeGoto="0" ExpressionName="CrefHigh" Expression="User1 - 0.26" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+            <Cnd4 type="22" Function="0" CmpType="3" Jump_Line="175" Value="0" TimeGoto="0" ExpressionName="CrefJump" Expression="User1/User2 - 1.15" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+            <Cnd5 type="22" Function="0" CmpType="5" Jump_Line="175" Value="0" TimeGoto="0" ExpressionName="EOL" Expression="User1/User2 - 0.80" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+            <Cnd6 type="22" Function="0" CmpType="5" Jump_Line="175" Value="0" TimeGoto="0" ExpressionName="CELow" Expression="User7 - 0.9*User5" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step125>
+      <Step126 Step_ID="126" Step_Type="5">
+        <Limit>
+          <Other>
+            <Start_Step Value="6" />
+            <Cycle_Count Value="1000" />
+          </Other>
+        </Limit>
+      </Step126>
+      <Step127 Step_ID="127" Step_Type="4">
+        <Limit>
+          <Main>
+            <Time Value="20000" />
+          </Main>
+          <Other CndCount="2">
+            <Cnd1 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser9" Expression="User7 + LS_DischargeAh" ThrowParam=" 0" GlobleUserID="79" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+            <Cnd2 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser10" Expression="User8 + 1" ThrowParam=" 0" GlobleUserID="80" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step127>
+      <Step128 Step_ID="128" Step_Type="4">
+        <Limit>
+          <Main>
+            <Time Value="1000" />
+          </Main>
+          <Other CndCount="4">
+            <Cnd1 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser7" Expression="User9" ThrowParam=" 0" GlobleUserID="77" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+            <Cnd2 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser8" Expression="User10" ThrowParam=" 0" GlobleUserID="78" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+            <Cnd3 type="22" Function="0" CmpType="5" Jump_Line="5" Value="0" TimeGoto="0" ExpressionName="RealEndV" Expression="LS_Voltage - 3.48" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+            <Cnd4 type="22" Function="0" CmpType="3" Jump_Line="5" Value="0" TimeGoto="0" ExpressionName="RetryMax" Expression="User8 - 200" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step128>
+      <Step129 Step_ID="129" Step_Type="4">
+        <Limit>
+          <Main>
+            <Time Value="1000" />
+          </Main>
+          <Other CndCount="1">
+            <Cnd1 type="22" Function="0" CmpType="3" Jump_Line="4" Value="0" TimeGoto="0" ExpressionName="DipRetry" Expression="User8 + 1.0" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step129>
+      <Step130 Step_ID="130" Step_Type="4">
+        <Limit>
+          <Main>
+            <Time Value="20000" />
+          </Main>
+          <Other CndCount="2">
+            <Cnd1 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser9" Expression="User7 + LS_DischargeAh" ThrowParam=" 0" GlobleUserID="79" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+            <Cnd2 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser10" Expression="User8 + 1" ThrowParam=" 0" GlobleUserID="80" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step130>
+      <Step131 Step_ID="131" Step_Type="4">
+        <Limit>
+          <Main>
+            <Time Value="1000" />
+          </Main>
+          <Other CndCount="4">
+            <Cnd1 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser7" Expression="User9" ThrowParam=" 0" GlobleUserID="77" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+            <Cnd2 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser8" Expression="User10" ThrowParam=" 0" GlobleUserID="78" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+            <Cnd3 type="22" Function="0" CmpType="5" Jump_Line="61" Value="0" TimeGoto="0" ExpressionName="RealEndV" Expression="LS_Voltage - 3.48" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+            <Cnd4 type="22" Function="0" CmpType="3" Jump_Line="61" Value="0" TimeGoto="0" ExpressionName="RetryMax" Expression="User8 - 200" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step131>
+      <Step132 Step_ID="132" Step_Type="4">
+        <Limit>
+          <Main>
+            <Time Value="1000" />
+          </Main>
+          <Other CndCount="1">
+            <Cnd1 type="22" Function="0" CmpType="3" Jump_Line="60" Value="0" TimeGoto="0" ExpressionName="DipRetry" Expression="User8 + 1.0" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step132>
+      <Step133 Step_ID="133" Step_Type="4">
+        <Limit>
+          <Main>
+            <Time Value="20000" />
+          </Main>
+          <Other CndCount="2">
+            <Cnd1 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser9" Expression="User7 + LS_DischargeAh" ThrowParam=" 0" GlobleUserID="79" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+            <Cnd2 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser10" Expression="User8 + 1" ThrowParam=" 0" GlobleUserID="80" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step133>
+      <Step134 Step_ID="134" Step_Type="4">
+        <Limit>
+          <Main>
+            <Time Value="1000" />
+          </Main>
+          <Other CndCount="4">
+            <Cnd1 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser7" Expression="User9" ThrowParam=" 0" GlobleUserID="77" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+            <Cnd2 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser8" Expression="User10" ThrowParam=" 0" GlobleUserID="78" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+            <Cnd3 type="22" Function="0" CmpType="5" Jump_Line="70" Value="0" TimeGoto="0" ExpressionName="RealEndV" Expression="LS_Voltage - 3.48" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+            <Cnd4 type="22" Function="0" CmpType="3" Jump_Line="70" Value="0" TimeGoto="0" ExpressionName="RetryMax" Expression="User8 - 200" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step134>
+      <Step135 Step_ID="135" Step_Type="4">
+        <Limit>
+          <Main>
+            <Time Value="1000" />
+          </Main>
+          <Other CndCount="1">
+            <Cnd1 type="22" Function="0" CmpType="3" Jump_Line="69" Value="0" TimeGoto="0" ExpressionName="DipRetry" Expression="User8 + 1.0" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step135>
+      <Step136 Step_ID="136" Step_Type="4">
+        <Limit>
+          <Main>
+            <Time Value="20000" />
+          </Main>
+          <Other CndCount="2">
+            <Cnd1 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser9" Expression="User7 + LS_DischargeAh" ThrowParam=" 0" GlobleUserID="79" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+            <Cnd2 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser10" Expression="User8 + 1" ThrowParam=" 0" GlobleUserID="80" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step136>
+      <Step137 Step_ID="137" Step_Type="4">
+        <Limit>
+          <Main>
+            <Time Value="1000" />
+          </Main>
+          <Other CndCount="4">
+            <Cnd1 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser7" Expression="User9" ThrowParam=" 0" GlobleUserID="77" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+            <Cnd2 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser8" Expression="User10" ThrowParam=" 0" GlobleUserID="78" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+            <Cnd3 type="22" Function="0" CmpType="5" Jump_Line="80" Value="0" TimeGoto="0" ExpressionName="RealEndV" Expression="LS_Voltage - 3.48" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+            <Cnd4 type="22" Function="0" CmpType="3" Jump_Line="80" Value="0" TimeGoto="0" ExpressionName="RetryMax" Expression="User8 - 200" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step137>
+      <Step138 Step_ID="138" Step_Type="4">
+        <Limit>
+          <Main>
+            <Time Value="1000" />
+          </Main>
+          <Other CndCount="1">
+            <Cnd1 type="22" Function="0" CmpType="3" Jump_Line="79" Value="0" TimeGoto="0" ExpressionName="DipRetry" Expression="User8 + 1.0" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step138>
+      <Step139 Step_ID="139" Step_Type="4">
+        <Limit>
+          <Main>
+            <Time Value="20000" />
+          </Main>
+          <Other CndCount="2">
+            <Cnd1 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser9" Expression="User7 + LS_DischargeAh" ThrowParam=" 0" GlobleUserID="79" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+            <Cnd2 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser10" Expression="User8 + 1" ThrowParam=" 0" GlobleUserID="80" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step139>
+      <Step140 Step_ID="140" Step_Type="4">
+        <Limit>
+          <Main>
+            <Time Value="1000" />
+          </Main>
+          <Other CndCount="4">
+            <Cnd1 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser7" Expression="User9" ThrowParam=" 0" GlobleUserID="77" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+            <Cnd2 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser8" Expression="User10" ThrowParam=" 0" GlobleUserID="78" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+            <Cnd3 type="22" Function="0" CmpType="5" Jump_Line="90" Value="0" TimeGoto="0" ExpressionName="RealEndV" Expression="LS_Voltage - 3.48" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+            <Cnd4 type="22" Function="0" CmpType="3" Jump_Line="90" Value="0" TimeGoto="0" ExpressionName="RetryMax" Expression="User8 - 200" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step140>
+      <Step141 Step_ID="141" Step_Type="4">
+        <Limit>
+          <Main>
+            <Time Value="1000" />
+          </Main>
+          <Other CndCount="1">
+            <Cnd1 type="22" Function="0" CmpType="3" Jump_Line="89" Value="0" TimeGoto="0" ExpressionName="DipRetry" Expression="User8 + 1.0" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step141>
+      <Step142 Step_ID="142" Step_Type="4">
+        <Limit>
+          <Main>
+            <Time Value="20000" />
+          </Main>
+          <Other CndCount="2">
+            <Cnd1 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser9" Expression="User7 + LS_DischargeAh" ThrowParam=" 0" GlobleUserID="79" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+            <Cnd2 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser10" Expression="User8 + 1" ThrowParam=" 0" GlobleUserID="80" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step142>
+      <Step143 Step_ID="143" Step_Type="4">
+        <Limit>
+          <Main>
+            <Time Value="1000" />
+          </Main>
+          <Other CndCount="4">
+            <Cnd1 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser7" Expression="User9" ThrowParam=" 0" GlobleUserID="77" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+            <Cnd2 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser8" Expression="User10" ThrowParam=" 0" GlobleUserID="78" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+            <Cnd3 type="22" Function="0" CmpType="5" Jump_Line="100" Value="0" TimeGoto="0" ExpressionName="RealEndV" Expression="LS_Voltage - 3.48" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+            <Cnd4 type="22" Function="0" CmpType="3" Jump_Line="100" Value="0" TimeGoto="0" ExpressionName="RetryMax" Expression="User8 - 200" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step143>
+      <Step144 Step_ID="144" Step_Type="4">
+        <Limit>
+          <Main>
+            <Time Value="1000" />
+          </Main>
+          <Other CndCount="1">
+            <Cnd1 type="22" Function="0" CmpType="3" Jump_Line="99" Value="0" TimeGoto="0" ExpressionName="DipRetry" Expression="User8 + 1.0" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step144>
+      <Step145 Step_ID="145" Step_Type="4">
+        <Limit>
+          <Main>
+            <Time Value="20000" />
+          </Main>
+          <Other CndCount="2">
+            <Cnd1 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser9" Expression="User7 + LS_DischargeAh" ThrowParam=" 0" GlobleUserID="79" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+            <Cnd2 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser10" Expression="User8 + 1" ThrowParam=" 0" GlobleUserID="80" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step145>
+      <Step146 Step_ID="146" Step_Type="4">
+        <Limit>
+          <Main>
+            <Time Value="1000" />
+          </Main>
+          <Other CndCount="4">
+            <Cnd1 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser7" Expression="User9" ThrowParam=" 0" GlobleUserID="77" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+            <Cnd2 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser8" Expression="User10" ThrowParam=" 0" GlobleUserID="78" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+            <Cnd3 type="22" Function="0" CmpType="5" Jump_Line="110" Value="0" TimeGoto="0" ExpressionName="RealEndV" Expression="LS_Voltage - 3.48" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+            <Cnd4 type="22" Function="0" CmpType="3" Jump_Line="110" Value="0" TimeGoto="0" ExpressionName="RetryMax" Expression="User8 - 200" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step146>
+      <Step147 Step_ID="147" Step_Type="4">
+        <Limit>
+          <Main>
+            <Time Value="1000" />
+          </Main>
+          <Other CndCount="1">
+            <Cnd1 type="22" Function="0" CmpType="3" Jump_Line="109" Value="0" TimeGoto="0" ExpressionName="DipRetry" Expression="User8 + 1.0" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step147>
+      <Step148 Step_ID="148" Step_Type="4">
+        <Limit>
+          <Main>
+            <Time Value="20000" />
+          </Main>
+          <Other CndCount="2">
+            <Cnd1 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser9" Expression="User7 + LS_DischargeAh" ThrowParam=" 0" GlobleUserID="79" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+            <Cnd2 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser10" Expression="User8 + 1" ThrowParam=" 0" GlobleUserID="80" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step148>
+      <Step149 Step_ID="149" Step_Type="4">
+        <Limit>
+          <Main>
+            <Time Value="1000" />
+          </Main>
+          <Other CndCount="4">
+            <Cnd1 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser7" Expression="User9" ThrowParam=" 0" GlobleUserID="77" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+            <Cnd2 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser8" Expression="User10" ThrowParam=" 0" GlobleUserID="78" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+            <Cnd3 type="22" Function="0" CmpType="5" Jump_Line="120" Value="0" TimeGoto="0" ExpressionName="RealEndV" Expression="LS_Voltage - 3.48" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+            <Cnd4 type="22" Function="0" CmpType="3" Jump_Line="120" Value="0" TimeGoto="0" ExpressionName="RetryMax" Expression="User8 - 200" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step149>
+      <Step150 Step_ID="150" Step_Type="4">
+        <Limit>
+          <Main>
+            <Time Value="1000" />
+          </Main>
+          <Other CndCount="1">
+            <Cnd1 type="22" Function="0" CmpType="3" Jump_Line="119" Value="0" TimeGoto="0" ExpressionName="DipRetry" Expression="User8 + 1.0" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step150>
+      <Step151 Step_ID="151" Step_Type="4">
+        <Limit>
+          <Main>
+            <Time Value="20000" />
+          </Main>
+          <Other CndCount="2">
+            <Cnd1 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser9" Expression="User7 + LS_DischargeAh" ThrowParam=" 0" GlobleUserID="79" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+            <Cnd2 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser10" Expression="User8 + 1" ThrowParam=" 0" GlobleUserID="80" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step151>
+      <Step152 Step_ID="152" Step_Type="4">
+        <Limit>
+          <Main>
+            <Time Value="1000" />
+          </Main>
+          <Other CndCount="4">
+            <Cnd1 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser7" Expression="User9" ThrowParam=" 0" GlobleUserID="77" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+            <Cnd2 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser8" Expression="User10" ThrowParam=" 0" GlobleUserID="78" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+            <Cnd3 type="22" Function="0" CmpType="5" Jump_Line="125" Value="0" TimeGoto="0" ExpressionName="RealEndV" Expression="LS_Voltage - 3.48" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+            <Cnd4 type="22" Function="0" CmpType="3" Jump_Line="125" Value="0" TimeGoto="0" ExpressionName="RetryMax" Expression="User8 - 200" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step152>
+      <Step153 Step_ID="153" Step_Type="4">
+        <Limit>
+          <Main>
+            <Time Value="1000" />
+          </Main>
+          <Other CndCount="1">
+            <Cnd1 type="22" Function="0" CmpType="3" Jump_Line="124" Value="0" TimeGoto="0" ExpressionName="DipRetry" Expression="User8 + 1.0" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step153>
+      <Step154 Step_ID="154" Step_Type="4">
+        <Limit>
+          <Main>
+            <Time Value="120000" />
+          </Main>
+          <Other CndCount="2">
+            <Cnd1 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser10" Expression="User8 + 1" ThrowParam=" 0" GlobleUserID="80" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+            <Cnd2 type="22" Function="0" CmpType="3" Jump_Line="175" Value="0" TimeGoto="0" ExpressionName="PulseRetryMax" Expression="User10 - 2.0" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step154>
+      <Step155 Step_ID="155" Step_Type="4">
+        <Limit>
+          <Main>
+            <Time Value="1000" />
+          </Main>
+          <Other CndCount="2">
+            <Cnd1 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser8" Expression="User10" ThrowParam=" 0" GlobleUserID="78" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+            <Cnd2 type="22" Function="0" CmpType="3" Jump_Line="65" Value="0" TimeGoto="0" ExpressionName="PulseRetry" Expression="User8 + 1.0" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step155>
+      <Step156 Step_ID="156" Step_Type="4">
+        <Limit>
+          <Main>
+            <Time Value="120000" />
+          </Main>
+          <Other CndCount="2">
+            <Cnd1 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser10" Expression="User8 + 1" ThrowParam=" 0" GlobleUserID="80" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+            <Cnd2 type="22" Function="0" CmpType="3" Jump_Line="175" Value="0" TimeGoto="0" ExpressionName="PulseRetryMax" Expression="User10 - 2.0" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step156>
+      <Step157 Step_ID="157" Step_Type="4">
+        <Limit>
+          <Main>
+            <Time Value="1000" />
+          </Main>
+          <Other CndCount="2">
+            <Cnd1 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser8" Expression="User10" ThrowParam=" 0" GlobleUserID="78" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+            <Cnd2 type="22" Function="0" CmpType="3" Jump_Line="75" Value="0" TimeGoto="0" ExpressionName="PulseRetry" Expression="User8 + 1.0" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step157>
+      <Step158 Step_ID="158" Step_Type="4">
+        <Limit>
+          <Main>
+            <Time Value="120000" />
+          </Main>
+          <Other CndCount="2">
+            <Cnd1 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser10" Expression="User8 + 1" ThrowParam=" 0" GlobleUserID="80" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+            <Cnd2 type="22" Function="0" CmpType="3" Jump_Line="175" Value="0" TimeGoto="0" ExpressionName="PulseRetryMax" Expression="User10 - 2.0" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step158>
+      <Step159 Step_ID="159" Step_Type="4">
+        <Limit>
+          <Main>
+            <Time Value="1000" />
+          </Main>
+          <Other CndCount="2">
+            <Cnd1 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser8" Expression="User10" ThrowParam=" 0" GlobleUserID="78" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+            <Cnd2 type="22" Function="0" CmpType="3" Jump_Line="85" Value="0" TimeGoto="0" ExpressionName="PulseRetry" Expression="User8 + 1.0" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step159>
+      <Step160 Step_ID="160" Step_Type="4">
+        <Limit>
+          <Main>
+            <Time Value="120000" />
+          </Main>
+          <Other CndCount="2">
+            <Cnd1 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser10" Expression="User8 + 1" ThrowParam=" 0" GlobleUserID="80" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+            <Cnd2 type="22" Function="0" CmpType="3" Jump_Line="175" Value="0" TimeGoto="0" ExpressionName="PulseRetryMax" Expression="User10 - 2.0" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step160>
+      <Step161 Step_ID="161" Step_Type="4">
+        <Limit>
+          <Main>
+            <Time Value="1000" />
+          </Main>
+          <Other CndCount="2">
+            <Cnd1 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser8" Expression="User10" ThrowParam=" 0" GlobleUserID="78" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+            <Cnd2 type="22" Function="0" CmpType="3" Jump_Line="95" Value="0" TimeGoto="0" ExpressionName="PulseRetry" Expression="User8 + 1.0" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step161>
+      <Step162 Step_ID="162" Step_Type="4">
+        <Limit>
+          <Main>
+            <Time Value="120000" />
+          </Main>
+          <Other CndCount="2">
+            <Cnd1 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser10" Expression="User8 + 1" ThrowParam=" 0" GlobleUserID="80" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+            <Cnd2 type="22" Function="0" CmpType="3" Jump_Line="175" Value="0" TimeGoto="0" ExpressionName="PulseRetryMax" Expression="User10 - 2.0" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step162>
+      <Step163 Step_ID="163" Step_Type="4">
+        <Limit>
+          <Main>
+            <Time Value="1000" />
+          </Main>
+          <Other CndCount="2">
+            <Cnd1 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser8" Expression="User10" ThrowParam=" 0" GlobleUserID="78" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+            <Cnd2 type="22" Function="0" CmpType="3" Jump_Line="105" Value="0" TimeGoto="0" ExpressionName="PulseRetry" Expression="User8 + 1.0" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step163>
+      <Step164 Step_ID="164" Step_Type="4">
+        <Limit>
+          <Main>
+            <Time Value="120000" />
+          </Main>
+          <Other CndCount="2">
+            <Cnd1 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser10" Expression="User8 + 1" ThrowParam=" 0" GlobleUserID="80" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+            <Cnd2 type="22" Function="0" CmpType="3" Jump_Line="175" Value="0" TimeGoto="0" ExpressionName="PulseRetryMax" Expression="User10 - 2.0" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step164>
+      <Step165 Step_ID="165" Step_Type="4">
+        <Limit>
+          <Main>
+            <Time Value="1000" />
+          </Main>
+          <Other CndCount="2">
+            <Cnd1 type="23" Function="0" CmpType="4" Jump_Line="0" Value="0" TimeGoto="0" ExpressionName="SetUser8" Expression="User10" ThrowParam=" 0" GlobleUserID="78" GLobleType="2" GlobalVar="2147483647" Aux="0" />
+            <Cnd2 type="22" Function="0" CmpType="3" Jump_Line="115" Value="0" TimeGoto="0" ExpressionName="PulseRetry" Expression="User8 + 1.0" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step165>
+      <Step166 Step_ID="166" Step_Type="2">
+        <Limit>
+          <Main>
+            <Curr Value="87" />
+            <Time Value="3677000" />
+            <Cap Value="216000" />
+            <Stop_Volt Value="26500" />
+          </Main>
+        </Limit>
+      </Step166>
+      <Step167 Step_ID="167" Step_Type="4">
+        <Limit>
+          <Main>
+            <Time Value="600000" />
+          </Main>
+        </Limit>
+      </Step167>
+      <Step168 Step_ID="168" Step_Type="4">
+        <Limit>
+          <Main>
+            <Time Value="1000" />
+          </Main>
+          <Other CndCount="1">
+            <Cnd1 type="22" Function="0" CmpType="3" Jump_Line="101" Value="0" TimeGoto="0" ExpressionName="SkipReturn" Expression="User8 + 1.0" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step168>
+      <Step169 Step_ID="169" Step_Type="2">
+        <Limit>
+          <Main>
+            <Curr Value="87" />
+            <Time Value="3677000" />
+            <Cap Value="216000" />
+            <Stop_Volt Value="26500" />
+          </Main>
+        </Limit>
+      </Step169>
+      <Step170 Step_ID="170" Step_Type="4">
+        <Limit>
+          <Main>
+            <Time Value="600000" />
+          </Main>
+        </Limit>
+      </Step170>
+      <Step171 Step_ID="171" Step_Type="4">
+        <Limit>
+          <Main>
+            <Time Value="1000" />
+          </Main>
+          <Other CndCount="1">
+            <Cnd1 type="22" Function="0" CmpType="3" Jump_Line="111" Value="0" TimeGoto="0" ExpressionName="SkipReturn" Expression="User8 + 1.0" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step171>
+      <Step172 Step_ID="172" Step_Type="2">
+        <Limit>
+          <Main>
+            <Curr Value="87" />
+            <Time Value="3677000" />
+            <Cap Value="216000" />
+            <Stop_Volt Value="26500" />
+          </Main>
+        </Limit>
+      </Step172>
+      <Step173 Step_ID="173" Step_Type="4">
+        <Limit>
+          <Main>
+            <Time Value="600000" />
+          </Main>
+        </Limit>
+      </Step173>
+      <Step174 Step_ID="174" Step_Type="4">
+        <Limit>
+          <Main>
+            <Time Value="1000" />
+          </Main>
+          <Other CndCount="1">
+            <Cnd1 type="22" Function="0" CmpType="3" Jump_Line="121" Value="0" TimeGoto="0" ExpressionName="SkipReturn" Expression="User8 + 1.0" ThrowParam=" 0" GlobleUserID="2147483647" GLobleType="1" GlobalVar="2147483647" Aux="0" />
+          </Other>
+        </Limit>
+      </Step174>
+      <Step175 Step_ID="175" Step_Type="2">
+        <Limit>
+          <Main>
+            <Curr Value="54" />
+            <Time Value="14706000" />
+            <Cap Value="720000" />
+            <Stop_Volt Value="36000" />
+          </Main>
+        </Limit>
+      </Step175>
+      <Step176 Step_ID="176" Step_Type="4">
+        <Limit>
+          <Main>
+            <Time Value="1800000" />
+          </Main>
+        </Limit>
+      </Step176>
+      <Step177 Step_ID="177" Step_Type="6">
+      </Step177>
+    </Step_Info>
+    <User_Info Count="210" />
+    <SMBUS>
+      <SMBUS_Info Num="0" AdjacentInterval="0" />
+    </SMBUS>
+  </config>
+</root>

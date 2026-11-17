@@ -51,8 +51,9 @@ server = MCPServer(
         "get their explicit OK before executing. Never try to control a channel that is not "
         "allowlisted, and never retry a refused command in a different way. "
         "START: prepare_start_test(channel, step_file) checks an idle allowlisted channel and a "
-        "BTS .xml step file (plain CC/CV/CCCV/rest/cycle/end schedules; others are refused) and "
-        "returns the steps in readable units + a token; show them to the user, get an explicit "
+        "BTS .xml step file (CC/CV/CCCV/rest/cycle/end steps, optionally with expression IF/GOTO and "
+        "SET UserN conditions; anything else is refused) and returns the steps and their conditions in "
+        "readable units + a token; show them to the user, get an explicit "
         "OK, then execute_channel_command(token). A started test is stopped with pause + clear."),
 )
 
@@ -267,8 +268,9 @@ def prepare_start_test(channel: str, step_file: str, expected_voltage_min_v: flo
     formation: its open-circuit voltage range, from the user / cell spec, not copied from a
     reading you just took; a channel with no cell floats near 0.4-0.5 V). Then loads
     the BTS .xml step file (refusing anything not supported, or currents/voltages beyond the
-    channel's range), applies the GUI's start defaults, and returns the steps in readable
-    units plus a one-time token (valid 60 s). Sends nothing.
+    channel's range), compiles its expression conditions with Neware's CaiLang.dll (local),
+    applies the GUI's start defaults, and returns the steps (with their IF/SET conditions) in
+    readable units plus a one-time token (valid 60 s). Sends nothing.
 
     step_file: absolute path of a BTS Client step file (.xml).
     Show the steps to the user and get an explicit OK, then execute_channel_command(token).
