@@ -34,10 +34,13 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("channels", nargs="+")
     ap.add_argument("--poll", type=float, default=60)
+    ap.add_argument("--no-initial", action="store_true",
+                    help="do not print the first scan (re-arming); later changes, errors and terminal states still print")
     a = ap.parse_args(argv)
     poll = max(a.poll, monitor.MIN_POLL_S)
     want = set(a.channels)
     last: dict = {}
+    first = a.no_initial
     while True:
         try:
             newest = {}
@@ -53,8 +56,10 @@ def main(argv=None) -> int:
                     continue
                 k = key(s)
                 if last.get(ch) != k or s.error:
-                    print(line(s, last.get(ch) if isinstance(last.get(ch), tuple) else None), flush=True)
+                    if not first or s.error or s.state != "running":
+                        print(line(s, last.get(ch) if isinstance(last.get(ch), tuple) else None), flush=True)
                     last[ch] = k
+            first = False
         except Exception as e:                       # keep watching; report the failure
             print(f"{datetime.now():%H:%M:%S} watcher error {type(e).__name__}: {e}", flush=True)
         time.sleep(poll)
