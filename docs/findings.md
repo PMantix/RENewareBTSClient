@@ -299,3 +299,9 @@ Citations are relative to `vendor/decompiled/` unless a full path is given.
   copy of the DLL). It writes its log to `<host exe dir>\LogData` and throws an SEH
   exception when that is not writable (e.g. hosted by PowerShell in System32), which is why
   the host and the DLL copy live in vendor/ and never in the Neware install.
+- F-COND-5 Observed (2026-11-17, GUI starts on 35-4-1..8, events 0x1BD/0x1B2/0x1B5 in
+  `_log.ndc`, reports/2026-11-17-ladder-conditions.md): the server evaluates expression
+  conditions as written: `LS_Current`/`LS_Voltage`/`LS_DischargeAh` = previous step's
+  final values in A/V/Ah, `Voltage`/`ChargeAh` live; SET user variables persist across
+  steps; GOTO <step> and GOTO next both jump (event 0x1BD). Step 6 stopped at 0.20 x the
+  step 4 discharge to within 0.02 mAh, so User1 carried the summed capacity exactly.
