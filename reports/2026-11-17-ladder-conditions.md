@@ -64,9 +64,13 @@ Later in the run (2026-11-18, all 8 channels, no protection events, no skips):
    likely exceed 3.48 V and be treated as a dip: the discharge is retried (up to 200 x) and
    the extra tail capacity is added to User7. If that is not intended, use a rate-dependent
    threshold or a longer rest before the check.
-4. Schedule: at 0.5C the IR-compensated 4.08 V charge limit never fires (the 0.8*User1 cap
-   ends the charge at 4.16-4.23 V terminal). If the voltage term is meant to be the active
-   limit, k or the 4.08 V target needs revisiting.
+4. Schedule: the IR-compensated 4.08 V charge limit is inactive at 0.5C (the 0.8*User1 cap
+   ends the charge at 4.16-4.23 V terminal) and becomes the binding limit from 1C (step 77
+   ended on it at 143-149 mAh, 4.24-4.39 V terminal). So the 0.5C rung charges to 80 % of
+   User1 while 1C+ rungs charge less; the rungs do not start their discharges from the same
+   SOC. Fine if intended; otherwise make the cap and the voltage term consistent.
+   Implied User4 at the 1C jump: 1.25-1.39 ohm (auto-follow boards), 0.73 ohm (4-7,
+   pass-through).
 5. MCP: the start token is valid 60 s; a 177-step / 211-condition summary takes longer to
    review. Prepare, review, then prepare again just before approving (or lengthen it).
 6. My clock estimate for the step 6 end was off by about 20 min (mixing device and PC time);
