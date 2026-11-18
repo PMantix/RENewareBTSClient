@@ -58,18 +58,18 @@ Later in the run (2026-11-18, all 8 channels, no protection events, no skips):
    the cell to shutdown (175). Today the cells stopped at about 208 mAh (16 mAh margin).
    For higher-capacity cells or a C/rate change, raise those native limits or route them
    through the same accounting step.
-5. Schedule: the dip check (`LS_Voltage - 3.48 < 0` after a 20 s rest) separates a real end
+3. Schedule: the dip check (`LS_Voltage - 3.48 < 0` after a 20 s rest) separates a real end
    of discharge from a switching-cell dip by the recovered voltage. The recovery grows with
    rate (3.36-3.39 V at 54 mA, 3.47 V at 87 mA), so at 1C-3C a normal relaxation will
    likely exceed 3.48 V and be treated as a dip: the discharge is retried (up to 200 x) and
    the extra tail capacity is added to User7. If that is not intended, use a rate-dependent
    threshold or a longer rest before the check.
-6. Schedule: at 0.5C the IR-compensated 4.08 V charge limit never fires (the 0.8*User1 cap
+4. Schedule: at 0.5C the IR-compensated 4.08 V charge limit never fires (the 0.8*User1 cap
    ends the charge at 4.16-4.23 V terminal). If the voltage term is meant to be the active
    limit, k or the 4.08 V target needs revisiting.
-3. MCP: the start token is valid 60 s; a 177-step / 211-condition summary takes longer to
+5. MCP: the start token is valid 60 s; a 177-step / 211-condition summary takes longer to
    review. Prepare, review, then prepare again just before approving (or lengthen it).
-4. My clock estimate for the step 6 end was off by about 20 min (mixing device and PC time);
+6. My clock estimate for the step 6 end was off by about 20 min (mixing device and PC time);
    the watcher and the events are the reference, not mental arithmetic.
 
 ## Questions
