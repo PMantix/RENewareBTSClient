@@ -41,7 +41,9 @@ Later in the run (2026-11-18, all 8 channels, no protection events, no skips):
   so User4 >= about 1.3 ohm (4-7 >= about 0.75 ohm), boards in the current path.
 - Step 69 (87 mA) -> 133 -> 134 -> 70 -> 71 -> 72; about 180 mAh on 4-7.
 - Post-rest voltage at the dip checks (threshold 3.48 V): 3.35-3.39 V after 54 mA steps,
-  3.465-3.472 V after the 87 mA step (8-15 mV margin). 0 dip retries so far.
+  3.465-3.472 V after the 87 mA steps 69 and 79 (8-15 mV margin). 0 dip retries so far.
+- 1C rung: step 77 charge ended on the IR-compensated limit (see item 4); step 79 (87 mA)
+  ended on 2.65 V after 162.8-169.0 mAh -> 136 -> 137 -> 80.
 
 ## New facts
 - F-COND-5 Observed: the server evaluates the schedule's expressions as written. `LS_*` =
@@ -59,11 +61,15 @@ Later in the run (2026-11-18, all 8 channels, no protection events, no skips):
    For higher-capacity cells or a C/rate change, raise those native limits or route them
    through the same accounting step.
 3. Schedule: the dip check (`LS_Voltage - 3.48 < 0` after a 20 s rest) separates a real end
-   of discharge from a switching-cell dip by the recovered voltage. The recovery grows with
-   rate (3.36-3.39 V at 54 mA, 3.47 V at 87 mA), so at 1C-3C a normal relaxation will
-   likely exceed 3.48 V and be treated as a dip: the discharge is retried (up to 200 x) and
-   the extra tail capacity is added to User7. If that is not intended, use a rate-dependent
-   threshold or a longer rest before the check.
+   of discharge from a switching-cell dip by the recovered voltage. All rung discharges run
+   at 87 mA (only the charge rate changes, 0.5-3C), and the recovery after 87 mA is very
+   repeatable: 3.465-3.472 V at steps 133 and 136 (within 1 mV per cell), vs 3.35-3.39 V
+   after the 54 mA discharges. The margin to 3.48 V is therefore a steady 8-15 mV: no
+   retries so far, but a drift of about 10 mV (temperature, ageing over the 1000-cycle loop)
+   would turn every real end into a "dip" and retry the discharge (up to 200 x), adding tail
+   capacity to User7. Consider a threshold with more margin for the 87 mA checks (or a
+   longer rest). (An earlier note here assumed the discharge rate rises with the rung; it
+   does not.)
 4. Schedule: the IR-compensated 4.08 V charge limit is inactive at 0.5C (the 0.8*User1 cap
    ends the charge at 4.16-4.23 V terminal) and becomes the binding limit from 1C (step 77
    ended on it at 143-149 mAh, 4.24-4.39 V terminal). So the 0.5C rung charges to 80 % of
