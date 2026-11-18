@@ -31,6 +31,18 @@ On hardware (GUI-started, observed with our monitor), first pass of the schedule
 | 5 rest 30 min | SET User1 = User7 ...; IF User1 outside 0.09-0.26 GOTO 175 | no jump: User1 within window |
 | 6 CC chg 54 mA | IF ChargeAh - 0.20*User1 > 0 GOTO next | fired at 2788.2 / 2774.7 s: 41.76 / 41.58 mAh = 0.20 x step 4 discharge (41.76 / 41.56) |
 
+Later in the run (2026-11-18, all 8 channels, no protection events, no skips):
+- Pulse ladders (steps 8-23, 26-41, 44-59): all steps ended on their time limits;
+  step 24 ended at exactly 0.30 x User1 (62.64 mAh on 4-6).
+- Step 60 discharge -> 130 -> 131 -> 61 like step 4 (2.6499 V, about 162 mAh on 4-6).
+- 0.5C rung: steps 65/66 resistance guards passed (no jump to 154); step 67 (136 mA) ended
+  on `ChargeAh > 0.8*User1` (167.0 mAh on 4-6), NOT on the IR-compensated
+  `Voltage - 0.82*I*User4 > 4.08`; terminal voltage at the jump 4.22-4.23 V (4-7: 4.16 V),
+  so User4 >= about 1.3 ohm (4-7 >= about 0.75 ohm), boards in the current path.
+- Step 69 (87 mA) -> 133 -> 134 -> 70 -> 71 -> 72; about 180 mAh on 4-7.
+- Post-rest voltage at the dip checks (threshold 3.48 V): 3.35-3.39 V after 54 mA steps,
+  3.465-3.472 V after the 87 mA step (8-15 mV margin). 0 dip retries so far.
+
 ## New facts
 - F-COND-5 Observed: the server evaluates the schedule's expressions as written. `LS_*` =
   the previous step's final values (A, V, Ah); `Voltage`, `ChargeAh` are live; user
@@ -46,6 +58,15 @@ On hardware (GUI-started, observed with our monitor), first pass of the schedule
    the cell to shutdown (175). Today the cells stopped at about 208 mAh (16 mAh margin).
    For higher-capacity cells or a C/rate change, raise those native limits or route them
    through the same accounting step.
+5. Schedule: the dip check (`LS_Voltage - 3.48 < 0` after a 20 s rest) separates a real end
+   of discharge from a switching-cell dip by the recovered voltage. The recovery grows with
+   rate (3.36-3.39 V at 54 mA, 3.47 V at 87 mA), so at 1C-3C a normal relaxation will
+   likely exceed 3.48 V and be treated as a dip: the discharge is retried (up to 200 x) and
+   the extra tail capacity is added to User7. If that is not intended, use a rate-dependent
+   threshold or a longer rest before the check.
+6. Schedule: at 0.5C the IR-compensated 4.08 V charge limit never fires (the 0.8*User1 cap
+   ends the charge at 4.16-4.23 V terminal). If the voltage term is meant to be the active
+   limit, k or the 4.08 V target needs revisiting.
 3. MCP: the start token is valid 60 s; a 177-step / 211-condition summary takes longer to
    review. Prepare, review, then prepare again just before approving (or lengthen it).
 4. My clock estimate for the step 6 end was off by about 20 min (mixing device and PC time);
