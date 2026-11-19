@@ -24,6 +24,8 @@ def key(s):
 def line(s, prev):
     sn = s.snapshot or {}
     was = f" (was step {prev[3]})" if prev else ""
+    if prev and prev[0] != s.test_id:
+        was += f" NEWTEST (was test {prev[0]})"
     reason = f" reason={s.reason}" if s.reason else ""
     err = f" ERROR {s.error}" if s.error else ""
     return (f"{datetime.now():%H:%M:%S} {s.channel} test {s.test_id} {s.state}{reason} "
