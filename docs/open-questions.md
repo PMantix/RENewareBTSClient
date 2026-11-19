@@ -78,7 +78,7 @@ apart); (b) reply layouts for map/barcode; (c) whether skipping the GUI's MySQL 
 update after start (F-START-6) changes how the GUI shows the test.
 First start OK (test 142, reports/2026-11-14-first-start.md): (b) answered; (a), (c) open.
 
-## Q7 (2026-11-17): first start with conditions (btsmon/conditions.py)
+## Q7 (2026-11-17, answered 2026-11-19, F-COND-6): first start with conditions (btsmon/conditions.py)
 Step records with condition slots are verified against the server log (F-COND-1) and the
 GUID-file order against the GUI log (F-COND-2), but the GuidFile packet bytes (F-COND-3)
 have never been seen on the wire. Before using it on a cell: one start on the free 62-1-1

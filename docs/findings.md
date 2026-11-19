@@ -305,3 +305,17 @@ Citations are relative to `vendor/decompiled/` unless a full path is given.
   final values in A/V/Ah, `Voltage`/`ChargeAh` live; SET user variables persist across
   steps; GOTO <step> and GOTO next both jump (event 0x1BD). Step 6 stopped at 0.20 x the
   step 4 discharge to within 0.02 mAh, so User1 carried the summed capacity exactly.
+- F-COND-6 Observed (2026-11-19 02:31, 62-1-1, no cell): first client start of a step file with
+  conditions (ladder_lot2/schedules_C/q7_check_62-1-1.xml -> test 143). All 0x80C1/0x80D7/0x80EB/
+  0x80E3 replies result 0. Step 1 (6 conditions: SET User1/2/7/8 constants, a never-true GOTO, an
+  IF User1 - 0.1 > 0 GOTO 3) left at once to step 3, so SETs apply before the IF in the same step;
+  step 3 IF User8 + 1.0 > 0 GOTO 5 taken; step 5 IF Voltage - 0.9 < 0 GOTO next taken; the server's
+  _step.ndc shows 1, 3, 5, 6 (the 600 s rests 2 and 4 never entered). Closes Q7.
+- F-COND-6 Observed (2026-11-19, logs/start_20261119_*.log): nine starts with conditions
+  through `btsmon.start` (MCP prepare/execute): 62-1-1 at 02:31 (q7_check_62-1-1.xml), then
+  the eight ladder "loop 2+ resume" starts (schedules_C, 177 steps, 211 conditions) on
+  35-4-1..8 between 03:12 and 06:20. Every reply was result 0: map, barcode, remark, 7 step
+  chunks, step_global, 1311 GuidFile packets (0x00C1 -> 0x80C1, reply body devType +
+  cmdType 1/2), global_prt, start (test ids returned), confirm. The resumed channels then
+  executed the condition jumps (step 2 `IF User8 + 1.0 > 0 GOTO step 6`, event 0x1BD).
+  This moves F-COND-3 (GuidFile packet layout) from Inferred to Observed-accepted.
