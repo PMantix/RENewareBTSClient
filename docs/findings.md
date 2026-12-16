@@ -271,6 +271,21 @@ Citations are relative to `vendor/decompiled/` unless a full path is given.
   and ProtocBarcode field 11 (absent when there is no mass). Ported in
   `btsmon/start.py:battery_mass`. Not yet seen on the wire; the server's StartInfo log
   ("battery mass", F-START-4) is where a first start with SCQ can be checked.
+- F-START-8 Inferred (code) + Observed (logs), 2026-12-16: a step file's
+  `Whole_Prt/CVContinueCutoffDelay Value=N` is StepGlobalPrt.CVContinueCutoffDelay
+  (XmlStep.LoadGlobalPrt, XmlStep.cs:1045), unit **ms** (GUI label "ms" next to the setting,
+  ConfigStep2.cs:920; text box UintWithoutZero). On the wire it is the step-global record of
+  F-START-1 (type 254, map3 bit 4, length byte 5 + u32 N), never a step field. On a GUI start
+  StepEdit.GetStep rebuilds StepGlobalPrt from the grid without this field (StepEdit.cs:5994),
+  and MergeAtlPrt -> Step.MergeSysSetStepGlobalPrt (Step.cs:1129, 3505) sets it from
+  SysConfigParam [sysSet] (IsCVContinueCutoffDelay=True, CVContinueCutoffDelay=100 here), so the
+  file value is not what is sent; BTS writes the element only when it saves a step that already
+  had sysSet merged (how batch4_formation_Step.xml got it). Observed: all 22 starts in the
+  retained StartInfo logs (12-14..12-16, incl. 35-4-1..8 tests 678-694 at 12-16 11:20 from
+  Switching_Electrode_Formation_Cycle.xml, which has no such element) carry `05 64000000`.
+  Not yet seen: a GUI start of a file whose value differs from sysSet (Q8). `btsmon` accepts
+  the element, sends the sysSet value, and refuses a file whose value differs, so for files
+  that agree (all Lot2 formation files: 100) the bytes are the same under either precedence.
 
 ## Conditions in step files (2026-11-17)
 

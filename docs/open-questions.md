@@ -88,3 +88,16 @@ a step with 6 conditions, with the user's go-ahead (CLAUDE.md rules 8/9). Check:
 the expression becomes true (e.g. `Voltage - <OCV> < 0` on a rest step with the condition
 set just above the measured voltage); then pause + clear.
 Optional: a RawCap capture of a GUI start of the same file for a byte comparison.
+
+## Q8 (open, 2026-12-16): step-file CVContinueCutoffDelay vs the GUI setting (F-START-8)
+Static RE says a GUI start sends SysConfigParam's CVContinueCutoffDelay (100 ms) and ignores
+the step file's Whole_Prt value. To confirm: GUI start on 62-1-1 (no cell) of a small step
+file with `<CVContinueCutoffDelay Value="250" />`, then read the type-254 row in
+StartInfo<date>.log: `0564000000` = file ignored, `05FA000000` = file wins. Until then
+`btsmon.start` refuses files whose value differs from sysSet.
+
+## Q9 (open, 2026-12-16): per-step AdvancedPrt (Curr_Bias_Prt) for the Lot2 formation files
+Formation_lot2b2_*.xml has `<AdvancedPrt><CC_Chg|CCCV_Chg><Curr_Bias_Prt Abs=...>` on 7
+steps (XmlStep.LoadAdvancedPrt, XmlStep.cs:2541; StepItem.Atl). Not ported; `stepfile` refuses
+it. Porting needs the encoding plus a GUI start of such a file as logged evidence.
+

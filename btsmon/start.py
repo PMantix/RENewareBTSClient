@@ -426,6 +426,14 @@ def build_plan(step_file: str, ch: dict, device: dict, sysset: dict, sysglobal: 
     stages += [Stage("step", CMD_STEP, p)
                for p in pkts_step(dev_type, dev_id, unit, guid, mask, [S.encode_record(r) for r in records])]
     delay = int(sysset.get("CVContinueCutoffDelay", "0") or 0) if sysset.get("IsCVContinueCutoffDelay") == "True" else 0
+    # A step file's Whole_Prt/CVContinueCutoffDelay is overwritten by [sysSet] on a GUI start
+    # (Step.MergeSysSetStepGlobalPrt, Step.cs:3505; Inferred, F-START-8). Rather than rely on
+    # that precedence, accept the file only when both agree: then the record is the same
+    # bytes whichever source BTS uses.
+    file_delay = info.get("cv_continue_cutoff_delay")
+    if file_delay is not None and file_delay != delay:
+        raise ValueError(f"step file CVContinueCutoffDelay={file_delay} ms differs from the GUI setting "
+                         f"[sysSet] {delay} ms; the GUI would send the sysSet value (not verified on the wire)")
     curr0 = sysset.get("IsCCCVCurr0NotProtect") == "True"
     cap_ret = int(sysset.get("CapRetentionRateCycle", "0") or 0)   # encoded only with Ver34 (refused above)
     sg = step_global_buf(delay or None, None, curr0)

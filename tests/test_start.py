@@ -289,3 +289,65 @@ def test_no_scq_sends_no_barcode_mass():
     bc = plan().stages[1].packet
     n = struct.unpack_from("<I", bc, 21)[0]
     assert 11 not in {k for k, _, _ in P.pb_fields(bc[25:25 + n])}
+
+
+def _with_cv_delay(tmp_path, value: str) -> str:
+    """test_rest.xml plus the Whole_Prt/CVContinueCutoffDelay element BTS writes when it
+    saves a step file (same place as in the Lot2 formation files)."""
+    src = open(os.path.join(DATA, "test_rest.xml"), encoding="utf-8").read()
+    out = tmp_path / "test_rest_cvdelay.xml"
+    out.write_text(src.replace("    <Whole_Prt>\n",
+                               f'    <Whole_Prt>\n      <CVContinueCutoffDelay Value="{value}" />\n', 1),
+                   encoding="utf-8")
+    return str(out)
+
+
+def _step_global_body(p) -> tuple:
+    (sg,) = [s for s in p.stages if s.name == "step_global"]
+    f = _proto(sg.packet)
+    buf = [v for v in f.values() if isinstance(v[0], bytes) and len(v[0]) == 21][0][0]
+    body, crc = buf[:-4], struct.unpack("<I", buf[-4:])[0]
+    assert crc == zlib.crc32(body)
+    return "".join(f"{x:08X}" for x in struct.unpack("<3I", body[:12])), body[12:].hex()
+
+
+def test_file_cv_continue_cutoff_delay_equal_to_sysset(tmp_path):
+    from btsmon import stepfile
+    path = _with_cv_delay(tmp_path, "100")
+    recs, info = stepfile.load(path)
+    assert info["cv_continue_cutoff_delay"] == 100
+    p = T.build_plan(path, CH, DEV62, SYSSET, SYSGLOBAL, NOW, GUID)
+    # steps unchanged by the field; step-global record = the 22 logged GUI starts (F-START-1)
+    assert [S.logged_form(r) for r in p.records] == [S.logged_form(r) for r in plan().records]
+    assert _step_global_body(p) == ("800000008000000000000010", "0564000000")
+    assert [s.packet for s in p.stages if s.name == "step_global"] == \
+           [s.packet for s in plan().stages if s.name == "step_global"]
+
+
+def test_file_cv_continue_cutoff_delay_mismatch_or_bad_refused(tmp_path):
+    with pytest.raises(ValueError, match="CVContinueCutoffDelay=250 ms differs"):
+        T.build_plan(_with_cv_delay(tmp_path, "250"), CH, DEV62, SYSSET, SYSGLOBAL, NOW, GUID)
+    off = dict(SYSSET, IsCVContinueCutoffDelay="False")
+    with pytest.raises(ValueError, match="differs"):
+        T.build_plan(_with_cv_delay(tmp_path, "100"), CH, DEV62, off, SYSGLOBAL, NOW, GUID)
+    from btsmon import stepfile
+    with pytest.raises(stepfile.UnsupportedStepFile, match="not a u32"):
+        stepfile.load(_with_cv_delay(tmp_path, "-1"))
+
+
+def test_other_whole_prt_children_still_refused(tmp_path):
+    from btsmon import stepfile
+    src = open(os.path.join(DATA, "test_rest.xml"), encoding="utf-8").read()
+    out = tmp_path / "x.xml"
+    out.write_text(src.replace("    <Whole_Prt>\n", '    <Whole_Prt>\n      <CCCVCurr0NotProtect Value="1" />\n', 1),
+                   encoding="utf-8")
+    with pytest.raises(stepfile.UnsupportedStepFile, match="Whole_Prt/CCCVCurr0NotProtect"):
+        stepfile.load(str(out))
+
+
+def test_lot2_formation_file_passes_whole_prt_but_advancedprt_refused():
+    """Formation_lot2b2_now_k-9_4-1.xml (unchanged copy): the Whole_Prt field is accepted;
+    the per-step AdvancedPrt/Curr_Bias_Prt is not ported yet and must still refuse."""
+    from btsmon import stepfile
+    with pytest.raises(stepfile.UnsupportedStepFile, match="Step2/AdvancedPrt not supported"):
+        stepfile.load(os.path.join(DATA, "formation_lot2b2_k9.xml"))

@@ -190,6 +190,17 @@ def load(path: str) -> tuple[list[StepRecord], dict]:
                     whole.update(_read_prt(part, "Whole_Prt"))
                 elif part.tag == "Record":
                     whole.update(_read_rec(part, "Whole_Prt"))
+                elif part.tag == "CVContinueCutoffDelay":
+                    # StepGlobalPrt.CVContinueCutoffDelay (ms; XmlStep.LoadGlobalPrt, XmlStep.cs:1045).
+                    # Not a step field: it travels in the step-global record (type 254, map3
+                    # bit 4, u32). On a GUI start Step.MergeSysSetStepGlobalPrt (Step.cs:3505,
+                    # via MergeAtlPrt) overwrites it with SysConfigParam [sysSet], so
+                    # start.build_plan sends the sysSet value and refuses a file whose value
+                    # differs (findings F-START-8).
+                    v = part.get("Value", "")
+                    if not v.isdigit() or int(v) > 0xFFFFFFFF:
+                        raise UnsupportedStepFile(f"Whole_Prt/CVContinueCutoffDelay={v!r} not a u32")
+                    info["cv_continue_cutoff_delay"] = int(v)
                 else:
                     raise UnsupportedStepFile(f"Whole_Prt/{part.tag} not supported")
         elif child.tag == "User_Info":
