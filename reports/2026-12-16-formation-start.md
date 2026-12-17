@@ -46,6 +46,11 @@
   `control.resolve_channel` refuses an entry whose dev_id-unit-chl differs from its name (or lacks
   them); used by Controller.check, start.check_start and tools/start_test.py. Tests added.
 - The running MCP server had loaded the old control.py; it must be restarted for the fix to apply.
+- Clearing test 671 through btsmon was refused: the channel was in `beep` (alarm after 0x275) and
+  btsmon only cleared from stopped/protect/pause, while the GUI also allows beep
+  (WorkType.AllowClearFlag, WorkType.cs:261). The user cleared it from the GUI (0xE4 at device time
+  21:27:00); btsmon now allows clear from beep too (commit e4de996). First btsmon clear from beep
+  still to be observed.
 
 ## Questions
 - None new. The allowlist entry for 35-1-1 must be corrected by the user (unit 1, chl 1).
