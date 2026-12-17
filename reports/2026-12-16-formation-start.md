@@ -11,7 +11,12 @@
 1. 19:57:51, user, BTS GUI: start of formation_k9_gui_check.xml (CVContinueCutoffDelay 250, step 2
    Curr_Bias_Prt Abs 11000) on 35-1-1 -> test 670. Step 1 tripped 0x275 (first-use voltage < 1.5 V,
    open terminals) after 0.1 s, buzzer; user cleared it.
-2. 20:15:05, btsmon MCP prepare_start_test/execute (user OK) of the Remark-only copy on "35-1-1".
+2. 20:15:05, btsmon MCP prepare_start_test/execute (user OK) of the Remark-only copy on "35-1-1"
+   (mis-addressed, see Results).
+3. User corrected the entry (unit 1, chl 1) and restarted the MCP server (20:19:26, with the
+   resolve_channel fix). Map packet checked offline: header `23 01`, entry `01 01 00`.
+4. 20:20:58, btsmon MCP start (user OK) of formation_k9_btsmon_35-1-1.xml (unchanged schedule,
+   Remark only) on 35-1-1 -> test 671.
 
 ## Results
 - Test 670 StartInfo rows (tests/data/startinfo_formation_670.json): step-global `05 64000000` (100 ms
@@ -24,6 +29,13 @@
   which was running test 685. The server answered 0x8076 result=1; btsmon stopped at that stage:
   no step, start or confirm packet was sent (start_sent false). 35-4-8 checked read-only right after:
   still running test 685, step 2 CC_Chg 5.35 mA, protect 0, no new events.
+
+- Test 671 (btsmon): map, barcode, remark, step, step_global (`05 64000000`), global_prt, start,
+  confirm all result 0; server returned test 671 for 1-1. Step 1 entered, then 0x275 after 0.1 s
+  (same as the GUI's test 670; the MCP "NOT CONFIRMED" only means the state was protect/beep, not
+  running, by the time it looked). StartInfo rows of 671 equal those of the GUI's 670 byte for byte
+  except step 2's prt_curr_abs (12000.0 vs the check copy's 11000.0), i.e. btsmon starts the Lot2
+  formation schedule exactly as BTS does. All running channels unaffected afterwards.
 
 ## New facts
 - F-START-9 Observed: BtsServer refuses a channel map (0x0076) for a channel that is running, with
