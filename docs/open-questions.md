@@ -96,8 +96,7 @@ file with `<CVContinueCutoffDelay Value="250" />`, then read the type-254 row in
 StartInfo<date>.log: `0564000000` = file ignored, `05FA000000` = file wins. Until then
 `btsmon.start` refuses files whose value differs from sysSet.
 
-## Q9 (open, 2026-12-16): per-step AdvancedPrt (Curr_Bias_Prt) for the Lot2 formation files
-Formation_lot2b2_*.xml has `<AdvancedPrt><CC_Chg|CCCV_Chg><Curr_Bias_Prt Abs=...>` on 7
-steps (XmlStep.LoadAdvancedPrt, XmlStep.cs:2541; StepItem.Atl). Not ported; `stepfile` refuses
-it. Porting needs the encoding plus a GUI start of such a file as logged evidence.
-
+## Q9 (ported 2026-12-16, F-STEP-7; wire check pending with Q8): per-step AdvancedPrt (Curr_Bias_Prt)
+`stepfile` now reads AdvancedPrt/<type>/Curr_Bias_Prt Abs into prt_curr_abs. One GUI start of a
+copy with a non-default Abs (e.g. 11000 on a CC step) and CVContinueCutoffDelay=250 on an idle
+dev-35 channel settles both Q8 and this: the StartInfo rows show which value went out.

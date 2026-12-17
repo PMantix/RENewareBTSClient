@@ -345,9 +345,53 @@ def test_other_whole_prt_children_still_refused(tmp_path):
         stepfile.load(str(out))
 
 
-def test_lot2_formation_file_passes_whole_prt_but_advancedprt_refused():
-    """Formation_lot2b2_now_k-9_4-1.xml (unchanged copy): the Whole_Prt field is accepted;
-    the per-step AdvancedPrt/Curr_Bias_Prt is not ported yet and must still refuse."""
+DEV35 = {"zwj_func": [255, 255, 255, 0, 1],                 # observed device info (F-START-2)
+         "chl_ranges": {"4-1": {"chg_range_ma": 12000.0, "ranges_ma": [1000.0, 6000.0, 12000.0], "parallel": False}},
+         "chl_map": {"4-1": {"real_chl": None, "aux_id": None}}}
+CH35 = {"dev_type": 25, "dev_id": 35, "unit": 4, "chl": 1}
+SYSSET_ATL = dict(SYSSET, AllowAtlPrtInSingleStep="True")
+FORMATION = os.path.join(DATA, "formation_lot2b2_k9.xml")   # unchanged copy of Formation_lot2b2_now_k-9_4-1.xml
+
+
+def test_lot2_formation_plan_and_encoded_fields():
+    p = T.build_plan(FORMATION, CH35, DEV35, SYSSET_ATL, SYSGLOBAL, NOW, GUID)
+    assert [s.name for s in p.stages] == ["map", "barcode", "remark", "step", "step_global", "global_prt", "start"]
+    assert len(p.records) == 16
+    # Whole_Prt/CVContinueCutoffDelay=100 -> step-global map3 bit 4, u32 100 ms
+    assert _step_global_body(p) == ("800000008000000000000010", "0564000000")
+    # AdvancedPrt/<type>/Curr_Bias_Prt Abs -> map3 bit 6 (>=, float mA), round trip through the codec
+    got = {}
+    for r in p.records:
+        d, _ = S.decode_record(S.encode_record(r), 0)
+        if d.fields.get("prt_curr_abs") is not None:
+            got[r.step_id] = d.fields["prt_curr_abs"]
+    assert got == {2: 12000.0, 4: 12000.0, 6: 12000.0, 8: 12000.0, 10: 1000.0, 12: 12000.0, 14: 12000.0}
+
+
+def test_lot2_formation_advancedprt_equals_gui_default_on_dev35(tmp_path):
+    """On dev 35 the file's values are what CurrAbsDefault=100 % would give, so the steps
+    are the same bytes whether BTS takes the file or the default."""
+    import re
+    stripped = tmp_path / "noadv.xml"
+    stripped.write_text(re.sub(r"\s*<AdvancedPrt>.*?</AdvancedPrt>", "", open(FORMATION, encoding="utf-8").read(),
+                               flags=re.S), encoding="utf-8")
+    a = T.build_plan(FORMATION, CH35, DEV35, SYSSET_ATL, SYSGLOBAL, NOW, GUID)
+    b = T.build_plan(str(stripped), CH35, DEV35, SYSSET_ATL, SYSGLOBAL, NOW, GUID)
+    assert [S.encode_record(r) for r in a.records] == [S.encode_record(r) for r in b.records]
+
+
+def test_lot2_formation_refusals(tmp_path):
     from btsmon import stepfile
-    with pytest.raises(stepfile.UnsupportedStepFile, match="Step2/AdvancedPrt not supported"):
-        stepfile.load(os.path.join(DATA, "formation_lot2b2_k9.xml"))
+    with pytest.raises(ValueError, match="AllowAtlPrtInSingleStep"):
+        T.build_plan(FORMATION, CH35, DEV35, SYSSET, SYSGLOBAL, NOW, GUID)
+    with pytest.raises(ValueError, match="exceeds the channel range"):       # 62-1-1: 50 mA max
+        T.build_plan(FORMATION, CH, DEV62, SYSSET_ATL, SYSGLOBAL, NOW, GUID)
+    src = open(FORMATION, encoding="utf-8").read()
+    for old, new, msg in [('<Curr_Bias_Prt Abs="1000" />', '<Curr_Bias_Prt Abs="1000" Per="5" />', "Curr_Bias_Prt"),
+                          ("<CCCV_Chg>", "<CC_Chg>", "CC_Chg not supported for step type 7"),
+                          ('<Curr_Bias_Prt Abs="1000" />', '<Volt_Bias_Prt Abs="10" />', "Volt_Bias_Prt")]:
+        f = tmp_path / "bad.xml"
+        f.write_text(src.replace(old, new, 1).replace("</CCCV_Chg>", "</CC_Chg>" if new == "<CC_Chg>" else "</CCCV_Chg>", 1),
+                     encoding="utf-8")
+        with pytest.raises(stepfile.UnsupportedStepFile, match=msg):
+            stepfile.load(str(f))

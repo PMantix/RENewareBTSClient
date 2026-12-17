@@ -403,6 +403,10 @@ def build_plan(step_file: str, ch: dict, device: dict, sysset: dict, sysglobal: 
         raise ValueError("channel has an aux mapping: not ported")
 
     records, info = stepfile.load(step_file)
+    if info.get("advanced_prt_steps") and sysset.get("AllowAtlPrtInSingleStep") != "True":
+        # StepListPanel.GetSingleStepValue (StepListPanel.cs:8159): without this setting the
+        # GUI drops per-step AdvancedPrt and CurrAbsDefault fills in instead (F-STEP-7)
+        raise ValueError("step file has per-step AdvancedPrt but [sysSet] AllowAtlPrtInSingleStep is not True")
     gui_defaults.apply(records, sysset, rng["chg_range_ma"], rng["ranges_ma"], rng["parallel"])
     check_limits(records, rng["chg_range_ma"], device.get("voltage_range_v"))
     if info.get("start_step", 1) != 1:

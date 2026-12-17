@@ -286,6 +286,19 @@ Citations are relative to `vendor/decompiled/` unless a full path is given.
   Not yet seen: a GUI start of a file whose value differs from sysSet (Q8). `btsmon` accepts
   the element, sends the sysSet value, and refuses a file whose value differs, so for files
   that agree (all Lot2 formation files: 100) the bytes are the same under either precedence.
+- F-STEP-7 Inferred (code) + Observed-equivalent (offline), 2026-12-16: per-step
+  `<AdvancedPrt><CC_Chg|CCCV_Chg|CC_DChg><Curr_Bias_Prt Abs=N>` (XmlProtect.LoadAdvanecdPrt,
+  XmlProtect.cs:757-1065) is StepItem.Atl.<type>.prtCurrAbs in mA, encoded only from the node
+  matching the step type as map3 bit 6 (>=, float; StepItem.cs:2915-2934), the field
+  CurrAbsDefault fills when it is empty (F-STEP-4). A GUI start keeps the per-step Atl only when
+  [sysSet] AllowAtlPrtInSingleStep=True (StepListPanel.GetSingleStepValue, StepListPanel.cs:8159;
+  True on this PC), otherwise drops it. `stepfile` reads Abs into prt_curr_abs and refuses any
+  other AdvancedPrt content (Per, ErrCountValue, Volt_Bias_Prt, a node for another step type);
+  `start.build_plan` refuses AdvancedPrt when AllowAtlPrtInSingleStep is not True. The Lot2
+  formation files (12000 mA on CC steps, 1000 mA on the CCCV step) hold exactly what
+  CurrAbsDefault=100 % gives on a dev-35 channel, so on dev 35 the step bytes are identical
+  with or without the element (tests/test_start.py). Not yet seen on the wire with a value that
+  differs from the default (Q8).
 
 ## Conditions in step files (2026-11-17)
 

@@ -58,6 +58,29 @@ def _val(el: ET.Element) -> str | None:
     return v if v not in (None, "") else None
 
 
+# Per-step AdvancedPrt (XmlStep.LoadAdvancedPrt, XmlStep.cs:2541 -> XmlProtect.LoadAdvanecdPrt,
+# XmlProtect.cs:757): only the step-type's own Curr_Bias_Prt Abs, which is the
+# Atl.<type>.prtCurrAbs that StepItem encodes as map3 bit 6 for cc_chg / cccv_chg / cc_dchg
+# (StepItem.cs:2915-2934; same field gui_defaults fills from CurrAbsDefault when absent).
+_ADV_TAG = {STEP_TYPE["cc_chg"]: "CC_Chg", STEP_TYPE["cccv_chg"]: "CCCV_Chg", STEP_TYPE["cc_dchg"]: "CC_DChg"}
+
+
+def _read_advanced_prt(node: ET.Element, where: str, typ: int) -> dict:
+    out: dict = {}
+    for sub in node:
+        if sub.tag != _ADV_TAG.get(typ):
+            # another type's node would be loaded but never encoded by the GUI; refuse rather
+            # than guess what the author meant
+            raise UnsupportedStepFile(f"{where}/AdvancedPrt/{sub.tag} not supported for step type {typ}")
+        for item in sub:
+            if item.tag != "Curr_Bias_Prt" or set(item.attrib) != {"Abs"} or len(item):
+                raise UnsupportedStepFile(f"{where}/AdvancedPrt/{sub.tag}/{item.tag} {sorted(item.attrib)} not supported")
+            abs_ma = item.get("Abs", "").strip()
+            if abs_ma:
+                out["prt_curr_abs"] = abs_ma          # mA, base units like Limit/Curr
+    return out
+
+
 def _read_prt(node: ET.Element, where: str) -> dict:
     out: dict = {}
     for main in node:
@@ -231,6 +254,9 @@ def load(path: str) -> tuple[list[StepRecord], dict]:
                 fields.update(_read_prt(part, where))
             elif part.tag == "Record":
                 fields.update(_read_rec(part, where))
+            elif part.tag == "AdvancedPrt":
+                fields.update(_read_advanced_prt(part, where, typ))
+                info.setdefault("advanced_prt_steps", []).append(n)
             else:
                 raise UnsupportedStepFile(f"{where}/{part.tag} not supported")
         # Step.MergeSingleWholePrt (bResetStep=false): fill only what the step leaves empty
