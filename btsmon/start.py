@@ -579,12 +579,8 @@ def run_plan(plan: StartPlan, host: str = "127.0.0.1", port: int = 8001, out=pri
 
 def check_start(channel: str, feed) -> dict:
     """Guards before a start: allowlisted channel, fresh live reading, channel idle."""
-    from .control import ControlRefused, load_allowlist
-    allow = load_allowlist()
-    ch = allow.get(channel)
-    if ch is None:
-        raise ControlRefused(f"{channel} is not in the control allowlist ({sorted(allow)}). "
-                             "Only the user can add channels to config/test_channels.json.")
+    from .control import ControlRefused, load_allowlist, resolve_channel
+    ch = resolve_channel(load_allowlist(), channel)
     live = feed.channel(channel) if feed else None
     if not live or not live.get("live"):
         raise ControlRefused(f"no fresh live reading for {channel}; live feed must be connected")

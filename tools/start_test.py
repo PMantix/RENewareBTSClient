@@ -18,7 +18,7 @@ from datetime import datetime
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 from btsmon import gui_defaults, start  # noqa: E402
-from btsmon.control import ControlRefused, load_allowlist  # noqa: E402
+from btsmon.control import ControlRefused, load_allowlist, resolve_channel  # noqa: E402
 from btsmon.live import LiveFeed  # noqa: E402
 
 
@@ -27,9 +27,10 @@ def main(argv) -> int:
         print(__doc__)
         return 2
     name, path, send = argv[1], argv[2], "--send" in argv
-    ch = load_allowlist().get(name)
-    if ch is None:
-        print(f"REFUSED: {name} is not in config/test_channels.json")
+    try:
+        ch = resolve_channel(load_allowlist(), name)
+    except ControlRefused as e:
+        print(f"REFUSED: {e}")
         return 2
     feed = LiveFeed().start()
     try:

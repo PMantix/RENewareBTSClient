@@ -94,6 +94,27 @@ def load_allowlist(path: str = ALLOWLIST_PATH) -> dict[str, dict]:
         return {}
 
 
+def resolve_channel(allow: dict[str, dict], channel: str) -> dict:
+    """The allowlist entry for `channel`, refused unless its address fields name the same
+    channel. Guards are checked against the live data of the *name* while packets are built
+    from the *fields*; a copy-paste entry ("35-1-1" with unit 4, chl 8) once sent a map
+    packet to the running 35-4-8 (reports/2026-12-16-formation-start.md)."""
+    ch = allow.get(channel)
+    if ch is None:
+        raise ControlRefused(f"{channel} is not in the control allowlist ({sorted(allow)}). "
+                             "Only the user can add channels to config/test_channels.json.")
+    try:
+        addr = f"{int(ch['dev_id'])}-{int(ch['unit'])}-{int(ch['chl'])}"
+        dev_type = int(ch["dev_type"])
+    except (KeyError, TypeError, ValueError):
+        raise ControlRefused(f"allowlist entry {channel} lacks dev_type/dev_id/unit/chl; "
+                             "the user must fix config/test_channels.json") from None
+    if addr != channel:
+        raise ControlRefused(f"allowlist entry {channel} addresses {addr} (dev_id/unit/chl); "
+                             "refusing. The user must fix config/test_channels.json")
+    return dict(ch, dev_type=dev_type, dev_id=int(ch["dev_id"]), unit=int(ch["unit"]), chl=int(ch["chl"]))
+
+
 def build_packet(action: str, ch: dict, step: int | None) -> bytes:
     a = ACTIONS[action]
     if action == "jump":
@@ -168,11 +189,7 @@ class Controller:
               expect: Expect | None = None) -> tuple[dict, dict, bytes]:
         if action not in ACTIONS:
             raise ControlRefused(f"unknown action {action!r}; one of {sorted(ACTIONS)}")
-        allow = load_allowlist()
-        ch = allow.get(channel)
-        if ch is None:
-            raise ControlRefused(f"{channel} is not in the control allowlist ({sorted(allow)}). "
-                                 "Only the user can add channels to config/test_channels.json.")
+        ch = resolve_channel(load_allowlist(), channel)
         live = self.feed.channel(channel) if self.feed else None
         if not live or not live.get("live"):
             raise ControlRefused(f"no fresh live reading for {channel}; live feed must be connected")

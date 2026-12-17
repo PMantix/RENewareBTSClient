@@ -303,6 +303,11 @@ Citations are relative to `vendor/decompiled/` unless a full path is given.
   start): step 2 with Abs=11000 was logged with `0400E02B46` (11000.0), the other CC steps
   12000.0, so the per-step value wins over CurrAbsDefault; all 16 step rows equal our encoding
   byte for byte.**
+- F-START-9 Observed (2026-12-16 20:15, reports/2026-12-16-formation-start.md): a channel-map
+  packet (0x0076) for a channel that is running (35-4-8, test 685) is answered 0x8076 result=1 and
+  the running test is not disturbed. btsmon stops at the first non-zero reply, so nothing after the
+  map was sent. (It was sent there by a mis-addressed allowlist entry; btsmon now refuses entries
+  whose dev_id-unit-chl differs from their name, control.resolve_channel.)
 
 ## Conditions in step files (2026-11-17)
 

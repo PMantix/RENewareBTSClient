@@ -152,3 +152,25 @@ def test_expectations_rechecked_before_sending(allowlist):
     states["62-1-1"]["voltage_v"] = 3.7                 # something changed on the channel
     with pytest.raises(C.ControlRefused, match="voltage is 3.7 V"):
         ctl.execute_token(tok)                          # port=1: would fail if it tried to send
+
+
+def test_allowlist_entry_must_address_its_own_name():
+    """2026-12-16: an entry "35-1-1" carrying unit 4 / chl 8 passed the guards (checked on
+    35-1-1's live data) while the packets went to 35-4-8. Name and address must agree."""
+    good = {"dev_type": 25, "dev_id": 35, "unit": 1, "chl": 1}
+    assert C.resolve_channel({"35-1-1": good}, "35-1-1")["chl"] == 1
+    with pytest.raises(C.ControlRefused, match="addresses 35-4-8"):
+        C.resolve_channel({"35-1-1": dict(good, unit=4, chl=8)}, "35-1-1")
+    with pytest.raises(C.ControlRefused, match="lacks"):
+        C.resolve_channel({"35-1-1": {"dev_type": 25, "dev_id": 35, "unit": 1}}, "35-1-1")
+    with pytest.raises(C.ControlRefused, match="not in the control allowlist"):
+        C.resolve_channel({}, "35-1-1")
+
+
+def test_prepare_refuses_mismatched_entry(tmp_path, monkeypatch):
+    import json
+    p = tmp_path / "allow.json"
+    p.write_text(json.dumps({"channels": {"62-1-1": {"dev_type": 25, "dev_id": 62, "unit": 2, "chl": 1}}}))
+    monkeypatch.setattr(C, "load_allowlist", lambda path=str(p): json.loads(p.read_text())["channels"])
+    with pytest.raises(C.ControlRefused, match="addresses 62-2-1"):
+        C.Controller(feed=None).check("pause", "62-1-1")
