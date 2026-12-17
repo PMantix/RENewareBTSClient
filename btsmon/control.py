@@ -47,8 +47,11 @@ ACTIONS = {
                      "Resume a paused/stopped test from where it stopped."),
     "jump": Action("jump", CMD_JUMP83, ("running",), "running",
                    "Jump the running test to schedule step <step> (GUI step number)."),
-    "clear": Action("clear", CMD_CLEAR, ("stopped", "protect", "pause"), "idle",
-                    "Clear the channel flag; ends the stopped/protected test, channel becomes idle."),
+    # GUI: WorkType.AllowClearFlag (WorkType.cs:261) allows stop/protect/pause/ReservePause/beep/
+    # waitTimeOut. "beep" = alarm after a protection trip (e.g. 0x275 on 35-1-1, tests 670/671);
+    # added 2026-12-16 at the user's request. ReservePause/waitTimeOut stay refused.
+    "clear": Action("clear", CMD_CLEAR, ("stopped", "protect", "pause", "beep"), "idle",
+                    "Clear the channel flag; ends the stopped/protected/alarming test, channel becomes idle."),
 }
 
 

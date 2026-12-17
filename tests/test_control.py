@@ -174,3 +174,14 @@ def test_prepare_refuses_mismatched_entry(tmp_path, monkeypatch):
     monkeypatch.setattr(C, "load_allowlist", lambda path=str(p): json.loads(p.read_text())["channels"])
     with pytest.raises(C.ControlRefused, match="addresses 62-2-1"):
         C.Controller(feed=None).check("pause", "62-1-1")
+
+
+def test_clear_allowed_from_beep_but_not_from_running_or_reserve_states(allowlist):
+    """beep = alarm after a protection trip; the GUI allows ClearFlag from it
+    (WorkType.AllowClearFlag, WorkType.cs:261)."""
+    for state in ("beep", "protect", "stopped", "pause"):
+        out = C.Controller(FakeFeed({"62-1-1": run_state(state)})).prepare("clear", "62-1-1")
+        assert out["token"]
+    for state in ("running", "idle", "reserve_pause", "wait_timeout"):
+        with pytest.raises(C.ControlRefused, match="clear needs 62-1-1"):
+            C.Controller(FakeFeed({"62-1-1": run_state(state)})).prepare("clear", "62-1-1")
