@@ -89,14 +89,14 @@ the expression becomes true (e.g. `Voltage - <OCV> < 0` on a rest step with the 
 set just above the measured voltage); then pause + clear.
 Optional: a RawCap capture of a GUI start of the same file for a byte comparison.
 
-## Q8 (open, 2026-12-16): step-file CVContinueCutoffDelay vs the GUI setting (F-START-8)
+## Q8 (answered 2026-12-16, test 670: sysSet wins, file ignored): step-file CVContinueCutoffDelay vs the GUI setting (F-START-8)
 Static RE says a GUI start sends SysConfigParam's CVContinueCutoffDelay (100 ms) and ignores
 the step file's Whole_Prt value. To confirm: GUI start on 62-1-1 (no cell) of a small step
 file with `<CVContinueCutoffDelay Value="250" />`, then read the type-254 row in
 StartInfo<date>.log: `0564000000` = file ignored, `05FA000000` = file wins. Until then
 `btsmon.start` refuses files whose value differs from sysSet.
 
-## Q9 (ported 2026-12-16, F-STEP-7; wire check pending with Q8): per-step AdvancedPrt (Curr_Bias_Prt)
+## Q9 (answered 2026-12-16, test 670: per-step Abs wins over CurrAbsDefault): per-step AdvancedPrt (Curr_Bias_Prt)
 `stepfile` now reads AdvancedPrt/<type>/Curr_Bias_Prt Abs into prt_curr_abs. One GUI start of a
 copy with a non-default Abs (e.g. 11000 on a CC step) and CVContinueCutoffDelay=250 on an idle
 dev-35 channel settles both Q8 and this: the StartInfo rows show which value went out.

@@ -283,7 +283,9 @@ Citations are relative to `vendor/decompiled/` unless a full path is given.
   had sysSet merged (how batch4_formation_Step.xml got it). Observed: all 22 starts in the
   retained StartInfo logs (12-14..12-16, incl. 35-4-1..8 tests 678-694 at 12-16 11:20 from
   Switching_Electrode_Formation_Cycle.xml, which has no such element) carry `05 64000000`.
-  Not yet seen: a GUI start of a file whose value differs from sysSet (Q8). `btsmon` accepts
+  **Observed 2026-12-16 (test 670, GUI start on 35-1-1 of a copy with Value=250,
+  tests/data/startinfo_formation_670.json): the step-global row is `05 64000000` (100), so the
+  file value is ignored and sysSet wins.** `btsmon` accepts
   the element, sends the sysSet value, and refuses a file whose value differs, so for files
   that agree (all Lot2 formation files: 100) the bytes are the same under either precedence.
 - F-STEP-7 Inferred (code) + Observed-equivalent (offline), 2026-12-16: per-step
@@ -297,8 +299,10 @@ Citations are relative to `vendor/decompiled/` unless a full path is given.
   `start.build_plan` refuses AdvancedPrt when AllowAtlPrtInSingleStep is not True. The Lot2
   formation files (12000 mA on CC steps, 1000 mA on the CCCV step) hold exactly what
   CurrAbsDefault=100 % gives on a dev-35 channel, so on dev 35 the step bytes are identical
-  with or without the element (tests/test_start.py). Not yet seen on the wire with a value that
-  differs from the default (Q8).
+  with or without the element (tests/test_start.py). **Observed 2026-12-16 (test 670, same GUI
+  start): step 2 with Abs=11000 was logged with `0400E02B46` (11000.0), the other CC steps
+  12000.0, so the per-step value wins over CurrAbsDefault; all 16 step rows equal our encoding
+  byte for byte.**
 
 ## Conditions in step files (2026-11-17)
 

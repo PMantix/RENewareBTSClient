@@ -395,3 +395,20 @@ def test_lot2_formation_refusals(tmp_path):
                      encoding="utf-8")
         with pytest.raises(stepfile.UnsupportedStepFile, match=msg):
             stepfile.load(str(f))
+
+
+def test_gui_start_670_file_vs_settings_precedence():
+    """GUI start of formation_k9_gui_check.xml (CVContinueCutoffDelay=250, step 2 Abs=11000)
+    on 35-1-1, test 670 (F-START-8, F-STEP-7 Observed): the 16 logged step rows are our
+    encoding byte for byte (per-step Abs wins over CurrAbsDefault), and the step-global row
+    carries sysSet's 100 ms, not the file's 250."""
+    import json
+    from btsmon import gui_defaults, stepfile
+    log = json.load(open(os.path.join(DATA, "startinfo_formation_670.json")))
+    rows = {r["step_id"]: (r["bitmap"], r["data"]) for r in log["rows"]}
+    recs, info = stepfile.load(os.path.join(DATA, "formation_k9_gui_check.xml"))
+    gui_defaults.apply(recs, SYSSET_ATL, 12000.0, [1000.0, 6000.0, 12000.0], False)
+    assert {r.step_id: S.logged_form(r) for r in recs} == {k: v for k, v in rows.items() if k != 65535}
+    assert rows[2][1].endswith("0400E02B46")                  # 11000.0 from the file
+    assert info["cv_continue_cutoff_delay"] == 250
+    assert rows[65535] == ("800000008000000000000010", T.step_global_buf(100, None)[12:-4].hex().upper())

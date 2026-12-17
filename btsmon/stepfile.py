@@ -219,7 +219,7 @@ def load(path: str) -> tuple[list[StepRecord], dict]:
                     # bit 4, u32). On a GUI start Step.MergeSysSetStepGlobalPrt (Step.cs:3505,
                     # via MergeAtlPrt) overwrites it with SysConfigParam [sysSet], so
                     # start.build_plan sends the sysSet value and refuses a file whose value
-                    # differs (findings F-START-8).
+                    # differs (F-START-8, Observed test 670).
                     v = part.get("Value", "")
                     if not v.isdigit() or int(v) > 0xFFFFFFFF:
                         raise UnsupportedStepFile(f"Whole_Prt/CVContinueCutoffDelay={v!r} not a u32")
